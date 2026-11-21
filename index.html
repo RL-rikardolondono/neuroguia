@@ -189,6 +189,8 @@ tr.nuevo td{background:#E3F6F2}
 #demoBar .btn{padding:.45rem .9rem}
 body.con-demo main{padding-bottom:7rem}
 .btn-salir{background:#fff;border:1.5px solid #E6B3AD;color:#C0392B;border-radius:8px;padding:.5rem .8rem;font-weight:700;cursor:pointer}
+.btn-comp{background:#fff;border:1.5px solid #14A38B;color:#0E8571;border-radius:8px;padding:.5rem .8rem;font-weight:700;cursor:pointer}
+.comp-acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin:1rem 0}.comp-acc .btn{text-align:center;text-decoration:none}
 .caso{background:#fff;border:1.5px solid #DCE5EE;border-radius:16px;padding:1rem;cursor:pointer;text-align:left;display:flex;gap:.8rem;align-items:center;width:100%}
 .caso .ico{font-size:2.2rem}
 .caso.hecho{border-color:#14A38B;background:#F3FBF9}
@@ -240,7 +242,8 @@ body.con-demo main{padding-bottom:7rem}
   .brand{font-size:1.35rem;gap:.4rem}.brand svg{width:30px;height:30px}.brand small{display:none}
   .top label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .top .grp{flex:1 1 40%}.top select{max-width:none;width:100%;padding:.3rem .4rem;font-size:.92rem}
-  #btnMenu,.btn-cri,.btn-urg,.btn-salir,.btn-add{padding:.35rem .6rem!important;font-size:.9rem!important;min-height:0}
+  #btnMenu,.btn-cri,.btn-urg,.btn-salir,.btn-add,.btn-comp{padding:.35rem .6rem!important;font-size:.9rem!important;min-height:0}
+  .btn-comp span{display:none}
   #toast{top:auto!important;bottom:calc(1rem + env(safe-area-inset-bottom,0px))!important;font-size:1rem;padding:.7rem 1rem}
   body:has(#demoBar:not([hidden])) #toast{bottom:calc(4.4rem + env(safe-area-inset-bottom,0px))!important}
   #demoBar{padding:.4rem .5rem calc(.4rem + env(safe-area-inset-bottom,0px));gap:.35rem;flex-wrap:nowrap}
@@ -262,6 +265,7 @@ body.con-demo main{padding-bottom:7rem}
   </div>
   <div class="grp" id="perfilBox" hidden><div><label for="perfilSel">Quién usa la app</label><select id="perfilSel"></select></div></div>
   <button class="btn-cri" id="btnCrisis" hidden>Plan de crisis</button>
+  <button class="btn-comp" id="btnCompartir" title="Recomendar NeuroGuIA a otra familia" aria-label="Recomendar NeuroGuIA a otra familia">📤 <span>Recomendar</span></button>
   <button class="btn-urg" id="btnUrg">Emergencias</button>
   <button class="btn-salir" id="btnSalir" hidden>Salir</button>
 </header>
@@ -271,6 +275,18 @@ body.con-demo main{padding-bottom:7rem}
 <main id="main"></main>
 <footer style="text-align:center;font-size:.8rem;color:var(--muted);padding:1rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px))">NeuroGuIA · Diseñada con inteligencia artificial por SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758<br><a href="#privacidad" data-legal="politica" style="color:#0B4F8A">Política de datos</a> · <a href="#terminos" data-legal="terminos" style="color:#0B4F8A">Términos y condiciones</a><br><button id="accesoSG" style="margin-top:.5rem;background:none;border:1px solid #DCE5EE;border-radius:6px;color:#5D6B78;font-size:.75rem;padding:.2rem .6rem;cursor:pointer">Acceso SkyNet Genesis</button></footer>
 
+<dialog id="dlgComp"><form method="dialog">
+  <h2>📤 Recomiende NeuroGuIA</h2>
+  <p>¿Conoce otra familia que viva lo mismo que usted? Compártale NeuroGuIA: tiene <strong>15 días gratis, sin tarjeta</strong>, en Android (Play Store) o desde cualquier navegador.</p>
+  <div class="comp-acc">
+    <button type="button" class="btn" id="compNativo">📲 Compartir…</button>
+    <button type="button" class="btn wa" data-comp="wa">WhatsApp</button>
+    <button type="button" class="btn sec" data-comp="fb">Facebook</button>
+    <button type="button" class="btn sec" data-comp="copiar">Copiar enlace</button>
+  </div>
+  <p class="muted" style="font-size:.88rem">Enlace para Android: play.google.com/store/apps/details?id=com.skynetgenesis.neuroguia<br>Enlace web: neuroguia.skynetgenesis.com</p>
+  <div class="acciones"><button class="btn sec" value="cancel">Cerrar</button></div>
+</form></dialog>
 <dialog id="dlgUrg"><form method="dialog">
   <h2>Emergencias</h2>
   <p><strong>Si hay riesgo para la vida</strong> (no respira, convulsión que no cede, lesión grave, riesgo de hacerse daño), llame a la línea de emergencias <strong>123</strong> o acuda al servicio de urgencias más cercano.</p>
@@ -760,6 +776,16 @@ function estadoCuenta(){const c=S.cuenta||{},h=hoy();if(S.demo)return {t:"demo"}
   if(c.pagadoHasta&&c.ciclo!=="anual"&&h<=addDias(c.pagadoHasta,5))return {t:"pendiente",cierra:addDias(c.pagadoHasta,5)};
   return {t:"cerrada"};}
 const addAnio=f=>{const d=new Date(f+"T12:00:00Z");d.setUTCFullYear(d.getUTCFullYear()+1);return d.toISOString().slice(0,10);};
+/* Recomendar la app (21 nov 2026): enlace de Play Store para Android y enlace web para los demás */
+const APP_PLAY="https://play.google.com/store/apps/details?id=com.skynetgenesis.neuroguia",APP_WEB="https://neuroguia.skynetgenesis.com/";
+const TXT_COMP=`Le recomiendo NeuroGuIA, una app que acompaña a las familias de niños con autismo, TDAH y otras condiciones del neurodesarrollo: diario, plan de crisis, medicamentos con alarma, evaluación mensual y documentos para el colegio. 15 días gratis, sin tarjeta.\n\n📱 Android (Play Store): ${APP_PLAY}\n🌐 Desde cualquier celular o computador: ${APP_WEB}`;
+async function compartirApp(canal){
+  if(canal==="nativo"){if(navigator.share){try{await navigator.share({title:"NeuroGuIA",text:TXT_COMP});return;}catch(e){if(e&&e.name==="AbortError")return;}}canal="wa";}
+  if(canal==="wa"){window.open("https://wa.me/?text="+encodeURIComponent(TXT_COMP),"_blank","noopener");return;}
+  if(canal==="fb"){window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(APP_WEB),"_blank","noopener");return;}
+  if(canal==="copiar"){try{await navigator.clipboard.writeText(TXT_COMP);toast("Mensaje copiado: péguelo donde quiera compartirlo");}catch(e){prompt("Copie este mensaje:",TXT_COMP);}}
+}
+function panelRecomendar(){return S.demo?"":`<div class="panel noprint" style="border-color:#14A38B;background:#E3F6F2"><h2><span class="ic">📤</span>¿Conoce otra familia que lo necesite?</h2><p>Compártale NeuroGuIA: tiene 15 días gratis, sin tarjeta.</p><div class="acciones"><button class="btn" id="compNativo2">📲 Compartir</button><button class="btn wa" data-comp="wa">WhatsApp</button><button class="btn sec" data-comp="fb">Facebook</button><button class="btn sec" data-comp="copiar">Copiar enlace</button></div></div>`;}
 function pagarAnual(plan){const pl=PLANES.find(p=>p.n===plan)||PLANES.find(p=>p.n===S.cuenta?.plan)||PLANES[0];
   if(PLAY&&!S.demo){comprarPlay(PLAY_SKU_ANUAL[pl.n]);return;}
   if(SRV&&!S.demo&&playVig()){toast("Su plan se paga con Google Play y se renueva solo. Para cambiarlo: abra la app de Android o vaya a Play Store → Pagos y suscripciones.");return;}
@@ -978,7 +1004,7 @@ function vCuenta(){
    <div><button class="btn">Agregar cuidador</button></div></form>`:""}
    <p class="muted" style="font-size:.88rem;margin-top:.6rem">${SRV?"Cada cuidador recibe un correo para crear su propia contraseña y entra con su correo. Si lo quita, deja de poder entrar de inmediato.":"En esta versión de prueba, los cuidadores usan la app en el mismo dispositivo eligiendo su nombre arriba en \"Quién usa la app\". En la versión publicada cada uno tendrá su propio usuario y contraseña."}</p>
    <form id="fPin" class="row" style="align-items:end;margin-top:.8rem"><div><label class="f" for="pinN">Clave de 4 números para salir de la "Vista del niño" ${c.pin?"(ya tiene una; escriba otra para cambiarla)":""}</label><input type="password" id="pinN" inputmode="numeric" maxlength="4" pattern="[0-9]{4}"></div><div><button class="btn sec">Guardar clave</button></div></form></div>
-  <div class="panel"><h2><span class="ic">🛒</span>Plan y módulos</h2><p>Plan actual: <strong>${esc(c.plan||"Básico")}</strong> (${(PLANES.find(p=>p.n===c.plan)||PLANES[0]).precio} al mes o ${money((PLANES.find(p=>p.n===c.plan)||PLANES[0]).a)} al año)${c.ciclo==="anual"?" · <strong>pago anual</strong>":""}.</p>
+  ${panelRecomendar()}<div class="panel"><h2><span class="ic">🛒</span>Plan y módulos</h2><p>Plan actual: <strong>${esc(c.plan||"Básico")}</strong> (${(PLANES.find(p=>p.n===c.plan)||PLANES[0]).precio} al mes o ${money((PLANES.find(p=>p.n===c.plan)||PLANES[0]).a)} al año)${c.ciclo==="anual"?" · <strong>pago anual</strong>":""}.</p>
    ${(()=>{const e=estadoCuenta();return `<p>Estado: <strong>${e.t==="prueba"?`En prueba gratis: ${e.dias} ${e.dias===1?"día":"días"} (hasta el ${fmtL(e.hasta)})`:e.t==="activa"?(e.interna?"Activa (cuenta interna de SkyNet Genesis)":`Activa, pagada hasta el ${fmtL(e.hasta)}`):e.t==="pendiente"?`Pago pendiente: se cierra el ${fmtL(e.cierra)}`:e.t==="demo"?"Demostración":"Cerrada por pago"}</strong></p>`;})()}
    <p class="muted" style="font-size:.9rem">Puede pagar mes a mes o un año completo en un solo pago. Mensual: si un mes no se paga, la cuenta se cierra el día 5 del mes siguiente. Anual: si no se renueva, se cierra el mismo día en que vence. Al pagar se abre de inmediato, sin multas.${SRV?"":" Versión de prueba: el pago se simula hasta conectar Bold."}</p>
    ${textoPlay()}<div class="acciones">${S.demo||playVig()?"":`<button class="btn" id="pagarMes">Pagar mensualidad</button><button class="btn sec" data-anual="${esc(c.plan||"Básico")}">Pagar 1 año</button>`}<button class="btn sec" data-view="Planes y módulos">Ver planes y módulos</button></div></div>
@@ -1072,7 +1098,7 @@ function vInicio(){
   ${tit&&u?`<div class="panel borde"><h2><span class="ic">🩺</span>Última nota de la IPS</h2><p><strong>${fmt(u.fecha)} · ${esc(u.especialidad)}</strong> — ${esc(u.profesional)}</p>${u.recomendaciones?`<p>${esc(u.recomendaciones)}</p>`:""}<button class="btn sec small" data-view="Solicite ayuda médica">Ver seguimiento</button></div>`:""}
   ${tit&&menu().includes("Evaluación")?`<div class="panel borde-azul"><h2><span class="ic">🌼</span>Evaluación mensual</h2>${!k.eval||!(proxEval(k)>hoy())?`<p><strong>${k.eval?"Ya es momento de la evaluación de este mes.":"Haga la primera evaluación para recibir orientaciones."}</strong></p><button class="btn" data-view="Evaluación">Hacer la evaluación</button>`:`<p>Última evaluación: ${fmt(k.eval.fecha)}. ${prio.length?`Áreas que requieren más apoyo: ${prio.map(x=>doms(k)[x].n.toLowerCase()).join(", ")}.`:"No hay áreas con dificultad alta."} Próxima: ${fmt(proxEval(k))}.</p>`}</div>`:""}
   ${tit&&(!ub||ub.fecha.slice(0,7)!==hoy().slice(0,7))?`<div class="panel c2"><h2><span class="ic">💚</span>¿Y usted cómo está?</h2><p>Cuidar también cansa. Responda unas preguntas cortas sobre su bienestar este mes.</p><button class="btn sec" data-view="Mi bienestar">Responder</button></div>`:""}
-  ${!tit?`<div class="panel"><h2>Si se presenta una crisis</h2><p>Revise el plan de crisis: qué lo calma, qué evitar y a quién llamar.</p><button class="btn" data-view="Plan de crisis">Ver plan de crisis</button></div>`:""}`;
+  ${!tit?`<div class="panel"><h2>Si se presenta una crisis</h2><p>Revise el plan de crisis: qué lo calma, qué evitar y a quién llamar.</p><button class="btn" data-view="Plan de crisis">Ver plan de crisis</button></div>`:""}${tit?panelRecomendar():""}`;
 }
 function vCrisis(){
   const k=kid(),c=k.crisisPlan,tit=isTit(),meds=k.meds.filter(m=>m.activo);
@@ -1714,7 +1740,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const k=kid();
   if(b.dataset.view){document.body.classList.remove("menu-abierto");if(!S.demo&&(OCULTO[S.cuenta?.plan]||[]).includes(b.dataset.view)){S.view="Planes y módulos";saveUI();render();window.scrollTo(0,0);toast(b.dataset.view+" está incluida desde el plan Esencial. Puede cambiar de plan aquí.");return;}S.view=b.dataset.view;saveUI();render();window.scrollTo(0,0);return;}
   if(b.id==="demo"){cargarEjemplo();return;}
-  if(b.id==="btnUrg"||b.dataset.urg){document.getElementById("dlgUrg").showModal();return;}
+  if(b.id==="btnCompartir"){document.getElementById("dlgComp").showModal();return;}   if(b.id==="compNativo"||b.id==="compNativo2"){compartirApp("nativo");return;}   if(b.dataset.comp){compartirApp(b.dataset.comp);return;}   if(b.id==="btnUrg"||b.dataset.urg){document.getElementById("dlgUrg").showModal();return;}
   if(b.id==="btnCrisis"){S.view="Plan de crisis";saveUI();render();window.scrollTo(0,0);return;}
   if(b.id==="pdfCrisis"){pdfCrisis();return;}
   if(b.id==="diaMas"){S.diaMas=true;render();return;}
