@@ -478,7 +478,7 @@ const ESPEC=["Especialista en neurodivergencia","Medicina general","Pediatría",
 const PLANES=[{n:"Básico",v:19900,d:"Diario con registro rápido, plan de crisis, medicamentos con horarios y alarma, recordatorios, estudios, cuidadores, rutina visual y lecciones."},
  {n:"Esencial",v:39900,d:"Todo lo del Básico, más evaluación mensual con progreso, estadísticas, informe mensual y documentos PDF para el colegio y para el médico."},
  {n:"Premium",v:59900,d:"Todo lo del Esencial, más el Simulador de situaciones, las Historias sociales y las Orientaciones para toda la red incluidos, con atención prioritaria y descuento en consultas."},
- {n:"Premium Plus",v:139900,d:"Todo lo del Premium, más todos los módulos incluidos y una consulta presencial al mes con especialista en Clínica Reina Elizabeth, Santa Marta."}];
+ {n:"Premium Plus",v:79900,d:"Todo lo del Premium, más todos los módulos incluidos (también Comunicación y Red de cuidadores), con atención prioritaria y precio preferencial en consultas presenciales en Clínica Reina Elizabeth, Santa Marta."}];
 PLANES.forEach(p=>p.precio="$"+p.v.toLocaleString("es-CO"));
 const MODS=[{id:"sim",n:"Simulador de situaciones",ico:"🎯",v:29900,vista:"Simulador",d:"Ocho situaciones reales (crisis, cambios de planes, comida, sueño, hermanos, colegio nuevo, fiestas y tareas) para practicar cómo responder, con la explicación de lo que recomiendan los especialistas.",incl:["Premium","Premium Plus"]},
  {id:"hist",n:"Historias sociales",ico:"📖",v:19900,vista:"Historias sociales",d:"Cuentos cortos con dibujos y el nombre de su hijo que lo preparan para situaciones nuevas: médico, odontólogo, peluquería, cumpleaños, colegio nuevo y ruido. Se leen en voz alta y se descargan en PDF.",incl:["Premium","Premium Plus"]},
@@ -490,7 +490,7 @@ const RANGO={"Básico":0,"Esencial":1,"Premium":2,"Premium Plus":3};
 /* ================= Google Play (app Android de Play Store) =================
    En Colombia lo digital que se compra dentro de una app de Play Store se paga con Google Play, no con Bold.
    Precios de Play = web + 15 % (decisión del 13 nov 2026). La web sigue con Bold. */
-const PLAY_PRECIOS={"Básico":22900,"Esencial":45900,"Premium":68900,"Premium Plus":160900,sim:34400,hist:22900,com:28600,orient:17100,cuid:11400};
+const PLAY_PRECIOS={"Básico":22900,"Esencial":45900,"Premium":68900,"Premium Plus":91900,sim:34400,hist:22900,com:28600,orient:17100,cuid:11400};
 const PLAY_SKU={"Básico":"plan_basico","Esencial":"plan_esencial","Premium":"plan_premium","Premium Plus":"plan_plus"};
 const PLAY=(()=>{try{if(String(document.referrer).startsWith("android-app://com.skynetgenesis.neuroguia"))sessionStorage.setItem("ng:play","1");return sessionStorage.getItem("ng:play")==="1"&&"getDigitalGoodsService" in window;}catch(e){return false;}})();
 if(PLAY){PLANES.forEach(p=>{p.v=PLAY_PRECIOS[p.n];p.precio="$"+p.v.toLocaleString("es-CO");});MODS.forEach(m=>{m.v=PLAY_PRECIOS[m.id];});}
@@ -642,7 +642,7 @@ async function cargarEjemplo(){
   for(const mes of [...new Set(k.diario.map(d=>d.fecha.slice(0,7)))])await saveDia(k,mes+"-01");
   render();toast("Hijo de ejemplo cargado");
 }
-function seguimientoDisponible(){return S.cuenta?.plan==="Premium Plus"&&!S.misSol.some(s=>s.incluida&&s.fecha.slice(0,7)===hoy().slice(0,7)&&(S.estados[s.id]?.estado||"Enviada")!=="Cancelada");}
+function seguimientoDisponible(){return false&&S.cuenta?.plan==="Premium Plus"&&!S.misSol.some(s=>s.incluida&&s.fecha.slice(0,7)===hoy().slice(0,7)&&(S.estados[s.id]?.estado||"Enviada")!=="Cancelada");}
 async function enviarSolicitud(){
   const k=kid(),incl=document.getElementById("iTipo").value==="incluida";
   const s={id:"s"+Date.now(),kidId:k.id,fecha:hoy(),momento:new Date().toISOString(),hijo:k.nombre,edad:String(k.edad||""),esp:document.getElementById("iEsp").value,mod:incl?"Presencial en Santa Marta":document.getElementById("iMod").value,mot:document.getElementById("iMot").value,incluida:incl};
@@ -738,9 +738,9 @@ function entrarDemo(){
   S.real={kids:S.kids,cuenta:S.cuenta,cur:S.cur,perfil:S.perfil,view:S.view,misSol:S.misSol,estados:S.estados,evol:S.evol,ipsAll:S.ipsAll,estadosAll:S.estadosAll,admin:S.admin,sesion:S.sesion};
   const k=datosDemo();S.kids=[k];S.cur=k.id;
   S.cuenta={acudiente:"Familia de demostración",telefono:"300 000 0000",correo:"demo@skynetgenesis.com",plan:"Premium Plus",modulos:{},cuidadores:[{id:"cdemo",nombre:"Abuela Rosa",parentesco:"Abuela o abuelo"}],consent:{version:"1.0",fecha:hoy()},bienestar2:[]};
-  S.misSol=[{id:"sdemo",kidId:k.id,fecha:hoy(),momento:new Date().toISOString(),hijo:k.nombre,edad:"8",esp:"Programa de neurodivergencia (especialista en neurodivergencia)",mod:"Presencial en Santa Marta",mot:"Control mensual",incluida:true}];
+  S.misSol=[{id:"sdemo",kidId:k.id,fecha:hoy(),momento:new Date().toISOString(),hijo:k.nombre,edad:"8",esp:"Programa de neurodivergencia (especialista en neurodivergencia)",mod:"Presencial en Santa Marta",mot:"Control mensual",incluida:false}];
   S.estados={sdemo:{estado:"Confirmada",nota:"Cita el jueves a las 3:00 p. m."}};
-  S.evol={[k.id]:[{id:"edemo",fecha:hoy(),especialidad:"Especialista en neurodivergencia",tipo:"Consulta incluida en Premium Plus",profesional:"Especialista de demostración",motivo:"Control mensual",hallazgos:"La familia reporta menos crisis este mes.",analisis:"",plan:"Continuar terapia ocupacional.",recomendaciones:"Mantener la agenda visual y el horario de sueño.",proximo:""}]};
+  S.evol={[k.id]:[{id:"edemo",fecha:hoy(),especialidad:"Especialista en neurodivergencia",tipo:"Consulta particular",profesional:"Especialista de demostración",motivo:"Control mensual",hallazgos:"La familia reporta menos crisis este mes.",analisis:"",plan:"Continuar terapia ocupacional.",recomendaciones:"Mantener la agenda visual y el horario de sueño.",proximo:""}]};
   S.ipsAll=[];S.estadosAll={};S.admin=false;S.demo=true;S.sesion=true;S.perfil={tipo:"titular"};S.view="Inicio";S.pedido=[];S.panelPac=null;
   render();window.scrollTo(0,0);toast("Está en la demostración: puede cambiar de perfil arriba");
 }
@@ -1022,7 +1022,7 @@ function vPaciente(){
   <div class="panel"><h2>Nueva evolución</h2><p class="muted" style="font-size:.9rem">Esta nota es un apoyo para la familia y el equipo. La atención debe registrarse también en la historia clínica oficial de la IPS.</p><form id="fEvo">
    <div class="row"><div><label class="f" for="eF">Fecha</label><input type="date" id="eF" value="${hoy()}"></div>
    <div><label class="f" for="eE">Especialidad</label><select id="eE">${ESPEC.map(x=>`<option>${x}</option>`).join("")}</select></div>
-   <div><label class="f" for="eTi">Tipo</label><select id="eTi"><option>Consulta particular</option><option>Consulta incluida en Premium Plus</option><option>Interconsulta</option><option>Control</option></select></div></div>
+   <div><label class="f" for="eTi">Tipo</label><select id="eTi"><option>Consulta particular</option><option>Interconsulta</option><option>Control</option></select></div></div>
    <div class="row" style="margin-top:.6rem"><div><label class="f" for="eP">Profesional</label><input type="text" id="eP" required placeholder="Nombre completo"></div><div><label class="f" for="eRg">Registro profesional</label><input type="text" id="eRg" placeholder="Número de registro (ReTHUS / tarjeta)"></div></div>
    <label class="f" for="eM" style="margin-top:.6rem">Motivo de consulta</label><textarea id="eM"></textarea>
    <label class="f" for="eH" style="margin-top:.6rem">Evolución y hallazgos</label><textarea id="eH" required></textarea>
@@ -1399,7 +1399,7 @@ function vIps(){
   return `<img class="foto-banda" src="https://images.unsplash.com/photo-1758691463331-2ac00e6f676f?w=1000&h=420&q=70&auto=format&fit=crop" alt="Médico atiende a un niño acompañado por su mamá" onerror="this.remove()">${ult?`<div class="alert" style="border-color:var(--ok)"><strong>Solicitud recibida.</strong> Quedó registrada el ${fmt(ult.fecha)} a las ${new Date(ult.momento).toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"})} en el Panel IPS de Clínica Reina Elizabeth. El estado cambiará aquí cuando la IPS la confirme.</div>`:""}
   ${panelCitasLibres()}<div class="panel"><h2>Clínica Reina Elizabeth IPS</h2>
    <p>Solicite valoración o seguimiento con medicina, psicología, neuropsicología y terapias, por telemedicina o presencial en Santa Marta.</p>
-   ${pl==="Premium Plus"?`<p><span class="lvl b">Premium Plus</span> Su plan incluye una consulta presencial al mes con especialista en Santa Marta. Este mes: <strong>${seguimientoDisponible()?"disponible":"ya utilizada"}</strong>.</p>`:pl==="Premium"?`<p><span class="lvl b">Premium</span> Tiene atención prioritaria y descuento en consultas particulares. El plan Premium Plus incluye una consulta presencial al mes.</p>`:`<p class="muted">Las consultas se pagan aparte. El plan Premium Plus incluye una consulta presencial al mes en Santa Marta.</p>`}
+   ${pl==="Premium Plus"?`<p><span class="lvl b">Premium Plus</span> Tiene atención prioritaria y precio preferencial en consultas presenciales con especialista en Santa Marta.</p>`:pl==="Premium"?`<p><span class="lvl b">Premium</span> Tiene atención prioritaria y descuento en consultas particulares.</p>`:`<p class="muted">Las consultas se pagan aparte. Los planes Premium y Premium Plus tienen atención prioritaria y precio preferencial.</p>`}
    <button class="btn" id="openIps">Solicitar atención</button></div>
   <div class="panel"><h2>Preparar mi próxima consulta</h2><p class="muted">Anote aquí sus dudas a medida que surjan. La IPS las ve si la historia está compartida, y salen en el resumen PDF para la cita.</p>
    <textarea id="pregT" data-preg placeholder="Ej. ¿Es normal que no quiera comer frutas? ¿Cuándo repetimos la ferritina?">${esc(k.preguntas)}</textarea>
