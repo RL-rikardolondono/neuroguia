@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeuroGuIA</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B4F8A"><link rel="apple-touch-icon" href="icono-192.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B508B"><link rel="apple-touch-icon" href="icono-192.png">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,9 +14,9 @@
 :root{
   color-scheme:light;
   --bg:#F4F8FB; --surface:#FFFFFF; --ink:#1C2B39; --muted:#5D6B78; --line:#DCE5EE;
-  --primary:#0B4F8A; --primary2:#1867B0; --primary-ink:#FFFFFF; --accent:#14A38B; --accent-dk:#0E8571; --wa:#1F8A4C;
-  --soft:#E8F1FA; --soft2:#E3F6F2;
-  --ok:#0E8571; --mid:#B7791F; --high:#C0392B; --focus:#14A38B;
+  --primary:#0B508B; --primary2:#1866B0; --primary-ink:#FFFFFF; --accent:#1866B0; --accent-dk:#13599C; --wa:#1F8A4C;
+  --soft:#E8F1FA; --soft2:#E8F1FA;
+  --ok:#13599C; --mid:#B7791F; --high:#C0392B; --focus:#1866B0;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -116,26 +116,26 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 [hidden]{display:none!important}
 input[type=checkbox],input[type=radio]{appearance:none;-webkit-appearance:none;width:1.3rem;height:1.3rem;min-width:1.3rem;border:2px solid #9FB3C8;border-radius:6px;background:#fff;display:inline-grid;place-items:center;cursor:pointer;margin:.1rem 0 0;vertical-align:middle}
 input[type=radio]{border-radius:50%}
-input[type=checkbox]:checked{background:#14A38B;border-color:#14A38B}
+input[type=checkbox]:checked{background:#1866B0;border-color:#1866B0}
 input[type=checkbox]:checked::after{content:"✓";color:#fff;font-size:.95rem;font-weight:700;line-height:1}
-input[type=radio]:checked{border-color:#14A38B;background:#14A38B;box-shadow:inset 0 0 0 3px #fff}
+input[type=radio]:checked{border-color:#1866B0;background:#1866B0;box-shadow:inset 0 0 0 3px #fff}
 select,input[type=text],input[type=email],input[type=number],input[type=date],input[type=time],input[type=password],textarea{background:#fff!important;color:#1C2B39!important;color-scheme:light;border:1.5px solid #C9D6E2!important}
-select:focus,input:focus,textarea:focus{border-color:#14A38B!important;outline:none;box-shadow:0 0 0 3px #E3F6F2}
+select:focus,input:focus,textarea:focus{border-color:#1866B0!important;outline:none;box-shadow:0 0 0 3px #E8F1FA}
 .scale span{background:#fff;min-width:2.4rem;height:2.4rem}
 .scale input{position:absolute;opacity:0;width:1px;height:1px}
 .chips label{background:#fff;display:inline-flex;align-items:center;gap:.3rem;transition:background .15s}
 .chips label input{position:absolute;opacity:0;width:1px;height:1px}
-.chips label:has(input:checked){background:#14A38B;border-color:#14A38B;color:#fff;font-weight:600}
+.chips label:has(input:checked){background:#1866B0;border-color:#1866B0;color:#fff;font-weight:600}
 .chips label:has(input:checked)::before{content:"✓"}
-.btn{background:#14A38B!important;border-color:#14A38B!important;color:#fff!important;border-radius:10px;padding:.6rem 1.1rem}
-.btn:hover{background:#0E8571!important}
-.btn.sec{background:#fff!important;color:#0B4F8A!important;border:1.5px solid #B9CDE2!important}
+.btn{background:#1866B0!important;border-color:#1866B0!important;color:#fff!important;border-radius:10px;padding:.6rem 1.1rem}
+.btn:hover{background:#13599C!important}
+.btn.sec{background:#fff!important;color:#0B508B!important;border:1.5px solid #B9CDE2!important}
 .btn.sec:hover{background:#E8F1FA!important}
-.btn.azul{background:linear-gradient(135deg,#0B4F8A,#1867B0)!important;border-color:#0B4F8A!important}
+.btn.azul{background:linear-gradient(135deg,#0B508B,#1866B0)!important;border-color:#0B508B!important}
 .btn.wa{background:#1F8A4C!important;border-color:#1F8A4C!important}
 .btn.peligro{background:#fff!important;color:#C0392B!important;border:1.5px solid #E6B3AD!important}
-.volver{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1.5px solid #B9CDE2;color:#0B4F8A;border-radius:999px;padding:.45rem 1rem;font-weight:700;cursor:pointer;margin-bottom:1rem;font-size:1rem}
-#toast{top:calc(1rem + env(safe-area-inset-top,0px));bottom:auto!important;background:#0B4F8A!important;color:#fff!important;font-size:1.08rem;font-weight:600;padding:1rem 1.4rem;border-radius:14px;box-shadow:0 10px 30px rgba(11,79,138,.35);min-width:260px;max-width:92vw;text-align:center;z-index:60}
+.volver{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1.5px solid #B9CDE2;color:#0B508B;border-radius:999px;padding:.45rem 1rem;font-weight:700;cursor:pointer;margin-bottom:1rem;font-size:1rem}
+#toast{top:calc(1rem + env(safe-area-inset-top,0px));bottom:auto!important;background:#0B508B!important;color:#fff!important;font-size:1.08rem;font-weight:600;padding:1rem 1.4rem;border-radius:14px;box-shadow:0 10px 30px rgba(11,79,138,.35);min-width:260px;max-width:92vw;text-align:center;z-index:60}
 #toast.err{background:#C0392B!important}
 dialog[open]~#toast,body:has(dialog[open]) #toast{top:auto;bottom:calc(1rem + env(safe-area-inset-bottom,0px))!important}
 .acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.1rem}
@@ -146,82 +146,82 @@ nav.tabs{gap:.15rem;padding-top:.35rem;padding-bottom:.35rem;align-items:center}
 nav.tabs .sec-t{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:#8A99A8;padding:0 .2rem 0 .7rem;white-space:nowrap;font-weight:700}
 nav.tabs button{border:0!important;border-radius:999px;padding:.5rem .85rem;color:#1C2B39;background:transparent;display:inline-flex;gap:.35rem;align-items:center}
 nav.tabs button:hover{background:#E8F1FA}
-nav.tabs button[aria-current="true"]{background:#14A38B;color:#fff}
+nav.tabs button[aria-current="true"]{background:#1866B0;color:#fff}
 nav.tabs button .lk{font-size:.75rem}
 .panel{border-radius:16px;box-shadow:0 2px 8px rgba(11,79,138,.05)}
 .panel.c1{background:#E8F1FA;border-color:#CFE0F3}
-.panel.c2{background:#E3F6F2;border-color:#C2E8E0}
-.panel.borde{border-left:6px solid #14A38B}
-.panel.borde-azul{border-left:6px solid #0B4F8A}
-.panel h2 .ic{display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:#E3F6F2;margin-right:.45rem;font-size:1.15rem;vertical-align:middle}
+.panel.c2{background:#E8F1FA;border-color:#C2E8E0}
+.panel.borde{border-left:6px solid #1866B0}
+.panel.borde-azul{border-left:6px solid #0B508B}
+.panel h2 .ic{display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:#E8F1FA;margin-right:.45rem;font-size:1.15rem;vertical-align:middle}
 .panel.c2 h2 .ic{background:#fff}
 h1{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .quick button:nth-child(odd){background:#E8F1FA}
-.quick button:nth-child(even){background:#E3F6F2}
+.quick button:nth-child(even){background:#E8F1FA}
 .quick button{font-size:1rem;padding:1rem .5rem;border-radius:16px}
 .quick button span{font-size:2.1rem}
-.bienvenida{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#0B4F8A,#1867B0);color:#fff;border-radius:18px;padding:1.1rem 1.3rem;margin-bottom:1rem}
+.bienvenida{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#0B508B,#1866B0);color:#fff;border-radius:18px;padding:1.1rem 1.3rem;margin-bottom:1rem}
 .bienvenida h1{color:#fff;margin:0}
 .bienvenida p{margin:.2rem 0 0;opacity:.95}
 .bienvenida .avatar{font-size:2.6rem;background:rgba(255,255,255,.15);border-radius:50%;width:4rem;height:4rem;display:grid;place-items:center}
 .inicio-seg{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.18);padding:.25rem .7rem;border-radius:999px;font-size:.88rem;margin-top:.4rem}
-tr.nuevo td{background:#E3F6F2}
+tr.nuevo td{background:#E8F1FA}
 .mod-card{background:#fff;border:1.5px solid #DCE5EE;border-radius:16px;padding:1rem;display:flex;flex-direction:column;gap:.4rem}
 .mod-card .ico{font-size:2rem}
-.mod-card.activo{border-color:#14A38B;background:#F3FBF9}
+.mod-card.activo{border-color:#1866B0;background:#F3FBF9}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem}
-.precio{font-family:"Barlow Condensed",sans-serif;font-size:1.6rem;color:#0B4F8A;font-weight:700}
-.pedido{position:sticky;top:4rem;background:#fff;border:2px solid #14A38B;border-radius:16px;padding:1rem}
+.precio{font-family:"Barlow Condensed",sans-serif;font-size:1.6rem;color:#0B508B;font-weight:700}
+.pedido{position:sticky;top:4rem;background:#fff;border:2px solid #1866B0;border-radius:16px;padding:1rem}
 .planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.9rem}
 .plan{background:#fff;border:1.5px solid #DCE5EE;border-radius:16px;padding:1rem}
-.plan.actual{border:2.5px solid #14A38B;background:#F3FBF9}
+.plan.actual{border:2.5px solid #1866B0;background:#F3FBF9}
 .foto-hero{width:calc(100% + 3rem);max-width:none;margin:-1.5rem -1.5rem 1rem;height:200px;object-fit:cover;border-radius:20px 20px 0 0;display:block}.foto-banda{width:100%;height:180px;object-fit:cover;border-radius:14px;display:block;margin-bottom:1rem}
 .entrada{overflow:hidden;max-width:440px;margin:1.5rem auto;background:#fff;border-radius:20px;padding:1.5rem;box-shadow:0 10px 40px rgba(11,79,138,.12)}
 .entrada h1{justify-content:center;text-align:center}
 .entrada .lema{text-align:center;color:#5D6B78;margin-top:-.3rem}
 .ojo{position:relative}
-.ojo button{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);border:0;background:#E8F1FA;color:#0B4F8A;border-radius:8px;padding:.3rem .55rem;font-size:.85rem;cursor:pointer}
-.enlace{background:none;border:0;color:#0B4F8A;text-decoration:underline;cursor:pointer;padding:.3rem 0;font-size:.95rem}
+.ojo button{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);border:0;background:#E8F1FA;color:#0B508B;border-radius:8px;padding:.3rem .55rem;font-size:.85rem;cursor:pointer}
+.enlace{background:none;border:0;color:#0B508B;text-decoration:underline;cursor:pointer;padding:.3rem 0;font-size:.95rem}
 .sep{display:flex;align-items:center;gap:.6rem;color:#8A99A8;margin:1rem 0;font-size:.85rem}
 .sep::before,.sep::after{content:"";flex:1;height:1px;background:#DCE5EE}
-#demoBar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0B4F8A;color:#fff;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;box-shadow:0 -6px 20px rgba(0,0,0,.15)}
+#demoBar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0B508B;color:#fff;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;box-shadow:0 -6px 20px rgba(0,0,0,.15)}
 #demoBar span{font-weight:600}
 #demoBar .btn{padding:.45rem .9rem}
 body.con-demo main{padding-bottom:7rem}
 .btn-salir{background:#fff;border:1.5px solid #E6B3AD;color:#C0392B;border-radius:8px;padding:.5rem .8rem;font-weight:700;cursor:pointer}
-.btn-comp{background:#fff;border:1.5px solid #14A38B;color:#0E8571;border-radius:8px;padding:.5rem .8rem;font-weight:700;cursor:pointer}
+.btn-comp{background:#fff;border:1.5px solid #1866B0;color:#13599C;border-radius:8px;padding:.5rem .8rem;font-weight:700;cursor:pointer}
 .comp-acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem;margin:1rem 0}.comp-acc .btn{text-align:center;text-decoration:none}
 .caso{background:#fff;border:1.5px solid #DCE5EE;border-radius:16px;padding:1rem;cursor:pointer;text-align:left;display:flex;gap:.8rem;align-items:center;width:100%}
 .caso .ico{font-size:2.2rem}
-.caso.hecho{border-color:#14A38B;background:#F3FBF9}
+.caso.hecho{border-color:#1866B0;background:#F3FBF9}
 .opcion{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #C9D6E2;border-radius:14px;padding:.9rem 1rem;margin:.5rem 0;cursor:pointer;font-size:1rem}
-.opcion:hover{border-color:#14A38B;background:#F3FBF9}
-.opcion.ok{border-color:#14A38B;background:#E3F6F2}
-.opcion.med{border-color:#1867B0;background:#E8F1FA}
+.opcion:hover{border-color:#1866B0;background:#F3FBF9}
+.opcion.ok{border-color:#1866B0;background:#E8F1FA}
+.opcion.med{border-color:#1866B0;background:#E8F1FA}
 .opcion.mal{border-color:#E6B3AD;background:#FDF1EF}
 .pictos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:.6rem}
 .picto{background:#fff;border:2px solid #DCE5EE;border-radius:16px;padding:.6rem .3rem;cursor:pointer;text-align:center;font-size:.92rem;font-weight:600}
 .picto span{display:block;font-size:2.4rem}
 .picto:active{transform:scale(.97)}
-.frase{min-height:3.6rem;background:#fff;border:2px dashed #14A38B;border-radius:14px;padding:.5rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:1.6rem}
+.frase{min-height:3.6rem;background:#fff;border:2px dashed #1866B0;border-radius:14px;padding:.5rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:1.6rem}
 .hist-pag{background:#fff;border:2px solid #DCE5EE;border-radius:18px;padding:1.2rem;text-align:center;margin:.6rem 0}
 .hist-pag .em{font-size:3.4rem;display:block}
 .hist-pag p{font-size:1.2rem;margin:.4rem auto;max-width:40ch}
 .picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:.35rem;max-height:240px;overflow:auto;padding:.3rem;border:1px solid #DCE5EE;border-radius:12px;background:#fff}
 .picker button{font-size:1.6rem;border:2px solid transparent;background:#F4F8FB;border-radius:10px;padding:.25rem;cursor:pointer}
-.picker button.sel{border-color:#14A38B;background:#E3F6F2}
+.picker button.sel{border-color:#1866B0;background:#E8F1FA}
 .picker .gr{grid-column:1/-1;font-size:.75rem;color:#5D6B78;font-weight:700;text-transform:uppercase;margin-top:.3rem}
-.doc .sec-doc{border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;background:#F4F8FB;border-left:5px solid #14A38B}
-.doc .sec-doc.azul{border-left-color:#0B4F8A;background:#E8F1FA}
-.doc .sec-doc h3{margin:0 0 .3rem;font-family:"Barlow Condensed",sans-serif;color:#0B4F8A}
-.doc .cab-doc{background:linear-gradient(135deg,#0B4F8A,#1867B0);color:#fff;border-radius:12px;padding:1rem 1.2rem}
+.doc .sec-doc{border-radius:12px;padding:.8rem 1rem;margin:.7rem 0;background:#F4F8FB;border-left:5px solid #1866B0}
+.doc .sec-doc.azul{border-left-color:#0B508B;background:#E8F1FA}
+.doc .sec-doc h3{margin:0 0 .3rem;font-family:"Barlow Condensed",sans-serif;color:#0B508B}
+.doc .cab-doc{background:linear-gradient(135deg,#0B508B,#1866B0);color:#fff;border-radius:12px;padding:1rem 1.2rem}
 .doc .cab-doc h2{color:#fff;margin:0}
 .bloque-b{border-radius:14px;padding:.6rem .9rem;margin:.8rem 0;background:#F4F8FB}
 .bloque-b h3{margin:.2rem 0 .3rem}
 .barra-b{height:14px;border-radius:999px;background:#E8F1FA;overflow:hidden}
 .barra-b i{display:block;height:100%;border-radius:999px}
 @media (max-width:820px){.pedido{position:static}.top .grp{flex:1 1 auto}}
-#btnMenu{display:none;background:#0B4F8A;color:#fff;border:0;border-radius:8px;padding:.55rem .8rem;font-weight:700;cursor:pointer}
+#btnMenu{display:none;background:#0B508B;color:#fff;border:0;border-radius:8px;padding:.55rem .8rem;font-weight:700;cursor:pointer}
 #velo{display:none}
 #demoBar{z-index:40}
 @media (max-width:980px){
@@ -258,7 +258,7 @@ body.con-demo main{padding-bottom:7rem}
 <body>
 <header class="top">
   <button id="btnMenu" aria-label="Abrir el menú">☰ Menú</button>
-  <button id="btnVoz" aria-label="Leer en voz alta" style="display:none;background:#14A38B;color:#fff;border:0;border-radius:8px;padding:.55rem .8rem;font-weight:700;cursor:pointer">🔊 Leer</button>
+  <button id="btnVoz" aria-label="Leer en voz alta" style="display:none;background:#1866B0;color:#fff;border:0;border-radius:8px;padding:.55rem .8rem;font-weight:700;cursor:pointer">🔊 Leer</button>
   <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" aria-hidden="true"><rect x="4" y="4" width="192" height="192" rx="46" fill="#1E3A4C"/><g stroke="#FFFFFF" stroke-linecap="round"><polygon points="100,42 150.2,71 150.2,129 100,158 49.8,129 49.8,71" fill="none" stroke-opacity=".35" stroke-width="4"/><path d="M100 100L100 42M100 100L150.2 71M100 100L150.2 129M100 100L100 158M100 100L49.8 129M100 100L49.8 71" stroke-width="6"/></g><g fill="#FFFFFF"><circle cx="150.2" cy="71" r="10"/><circle cx="150.2" cy="129" r="10"/><circle cx="100" cy="158" r="10"/><circle cx="49.8" cy="129" r="10"/><circle cx="49.8" cy="71" r="10"/></g><circle cx="100" cy="42" r="13" fill="#E0A21A"/><circle cx="100" cy="100" r="20" fill="#E0A21A"/></svg><div>Neuro<span>GuIA</span><small>Orientación para familias en neurodesarrollo · Una app de SkyNet Genesis</small></div></div>
   <div class="grp" id="kidBox" hidden>
     <div><label for="kidSel">Hijo o hija</label><select id="kidSel"></select></div>
@@ -274,7 +274,7 @@ body.con-demo main{padding-bottom:7rem}
 <nav class="tabs" id="menu" aria-label="Secciones"></nav>
 <div id="velo"></div>
 <main id="main"></main>
-<footer style="text-align:center;font-size:.8rem;color:var(--muted);padding:1rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px))">NeuroGuIA · Diseñada con inteligencia artificial por SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758<br><a href="#privacidad" data-legal="politica" style="color:#0B4F8A">Política de datos</a> · <a href="#terminos" data-legal="terminos" style="color:#0B4F8A">Términos y condiciones</a><br><button id="accesoSG" style="margin-top:.5rem;background:none;border:1px solid #DCE5EE;border-radius:6px;color:#5D6B78;font-size:.75rem;padding:.2rem .6rem;cursor:pointer">Acceso SkyNet Genesis</button></footer>
+<footer style="text-align:center;font-size:.8rem;color:var(--muted);padding:1rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px))">NeuroGuIA · Diseñada con inteligencia artificial por SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758<br><a href="#privacidad" data-legal="politica" style="color:#0B508B">Política de datos</a> · <a href="#terminos" data-legal="terminos" style="color:#0B508B">Términos y condiciones</a><br><button id="accesoSG" style="margin-top:.5rem;background:none;border:1px solid #DCE5EE;border-radius:6px;color:#5D6B78;font-size:.75rem;padding:.2rem .6rem;cursor:pointer">Acceso SkyNet Genesis</button></footer>
 
 <dialog id="dlgComp"><form method="dialog">
   <h2>📤 Recomiende NeuroGuIA</h2>
@@ -542,7 +542,7 @@ async function revisarComprasPlay(){ // compras hechas pero no confirmadas (se c
     if(cambio)await refrescarSesion();}catch(e){}
 }
 function textoPlay(){if(!SRV||S.demo)return "";const pv=SES?.familia?.play;
-  if(pv?.vigente)return `<div class="adj" style="border-color:#14A38B;background:#E3F6F2"><strong>▶ Suscripción de Google Play:</strong> plan ${esc(pv.plan)}, ${pv.estado==="cancelada"?`cancelada; sigue activa hasta el ${fmtL(pv.expira)}`:`se renueva sola el ${fmtL(pv.expira)}`}. Para cambiarla o cancelarla: Play Store → Pagos y suscripciones → Suscripciones.</div>`;
+  if(pv?.vigente)return `<div class="adj" style="border-color:#1866B0;background:#E8F1FA"><strong>▶ Suscripción de Google Play:</strong> plan ${esc(pv.plan)}, ${pv.estado==="cancelada"?`cancelada; sigue activa hasta el ${fmtL(pv.expira)}`:`se renueva sola el ${fmtL(pv.expira)}`}. Para cambiarla o cancelarla: Play Store → Pagos y suscripciones → Suscripciones.</div>`;
   return PLAY?`<p class="muted" style="font-size:.88rem">En esta app de Android los pagos se hacen con Google Play.</p>`:"";}
 function tieneMod(id){const m=MODS.find(x=>x.id===id);const pl=S.cuenta?.plan||"Básico";return !!(m&&(m.incl.includes(pl)||S.cuenta?.modulos?.[id]));}
 const money=v=>"$"+Number(v||0).toLocaleString("es-CO");
@@ -702,7 +702,7 @@ const ocultarCorreo=c=>{const [u,d]=String(c||"").split("@");if(!d)return "";ret
 function ojo(id,ph,ac){return `<div class="ojo"><input type="password" id="${id}" ${ph?`placeholder="${ph}"`:""} autocomplete="${ac||"current-password"}" minlength="10" required><button type="button" data-ojo="${id}">Mostrar</button></div>`;}
 function vEntrada(){
   const c=S.cuenta,e=S.ent||(SRV?"inicio":c?.pass?"login":c?.consent?"crearClave":"inicio");
-  const cab=`<div class="entrada">${e==="inicio"?`<img class="foto-hero" src="https://images.unsplash.com/photo-1589169011402-8b2cbd1ee593?w=900&h=520&q=70&auto=format&fit=crop" alt="Mamá abraza a su hija, que ríe, en el sofá de la casa" onerror="this.remove()">`:""}<h1>🧩 Neuro<span style="color:#14A38B">GuIA</span></h1><p class="lema">Acompañamiento para familias en neurodesarrollo</p>`;
+  const cab=`<div class="entrada">${e==="inicio"?`<img class="foto-hero" src="https://images.unsplash.com/photo-1589169011402-8b2cbd1ee593?w=900&h=520&q=70&auto=format&fit=crop" alt="Mamá abraza a su hija, que ríe, en el sofá de la casa" onerror="this.remove()">`:""}<h1>🧩 Neuro<span style="color:#1866B0">GuIA</span></h1><p class="lema">Acompañamiento para familias en neurodesarrollo</p>`;
   const pie=(e!=="inicio"?`<div style="border-top:1px solid #DCE5EE;margin-top:1.2rem;padding-top:1rem;text-align:center"><p class="muted" style="margin:0 auto .5rem">¿Solo quiere conocer la app?</p><button class="btn azul" id="entDemo">Probar la demostración</button></div>`:"")+`<p class="muted" style="font-size:.78rem;text-align:center;margin-top:1.2rem">Una app de SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758</p></div>`;
   if(e==="inicio")return cab+`<p style="text-align:center">Diario, plan de crisis, medicamentos con alarma, evaluación mensual, estadísticas y documentos para el colegio, en un solo lugar.</p><p style="text-align:center"><strong>🎁 15 días gratis, sin tarjeta.</strong></p>
     <div class="acciones" style="flex-direction:column"><button class="btn" data-ent="crear" style="font-size:1.1rem">Crear mi cuenta gratis</button><button class="btn sec" data-ent="login">Ya tengo cuenta: ingresar</button><button class="btn azul" id="entDemo">Probar la demostración</button></div>`+pie;
@@ -719,7 +719,7 @@ function vEntrada(){
   if(e==="olvidoOk"&&SRV)return cab+`<h2>Revise su correo</h2><p>Si el correo está registrado, le llegó un enlace para crear su contraseña nueva. Sirve una sola vez y vence en 1 hora. Busque también en "No deseado".</p><div class="acciones"><button class="btn sec" data-ent="login">← Volver a ingresar</button></div>`+pie;
   if(e==="nuevaClave")return cab+`<h2>Cree su contraseña</h2><p>Escriba su contraseña nueva dos veces. Debe tener al menos 10 caracteres.</p><form id="fNueva2"><label class="f" for="n2P">Contraseña nueva</label>${ojo("n2P","","new-password")}<label class="f" for="n2P2" style="margin-top:.6rem">Escríbala otra vez</label>${ojo("n2P2","","new-password")}<div class="acciones"><button class="btn">Guardar contraseña</button></div></form>`+pie;
   if(e==="olvidoOk")return cab+`<h2>Revise su correo</h2><p>Si el correo está registrado, le llegó un enlace a <strong>${esc(S.olvMask||"su correo")}</strong> para crear su contraseña nueva. Busque también en "No deseado".</p>
-    <div class="alert" style="border-color:#1867B0">Versión de prueba en Claude: todavía no se envían correos. Para probar el cambio, cree aquí la contraseña nueva.</div>
+    <div class="alert" style="border-color:#1866B0">Versión de prueba en Claude: todavía no se envían correos. Para probar el cambio, cree aquí la contraseña nueva.</div>
     <form id="fNuevaClave"><label class="f" for="ncP">Contraseña nueva (mínimo 10 caracteres)</label>${ojo("ncP","","new-password")}<label class="f" for="ncP2" style="margin-top:.6rem">Escríbala otra vez</label>${ojo("ncP2","","new-password")}
     <div class="acciones"><button class="btn">Guardar contraseña</button><button type="button" class="btn sec" data-ent="login">← Volver a ingresar</button></div></form>`+pie;
   if(e==="crearClave")return cab+`<h2>Cree su contraseña</h2><p>Su cuenta de ${esc(c.acudiente||"")} ya tiene datos guardados. Para protegerlos, ahora la app pide correo y contraseña.</p>
@@ -727,21 +727,21 @@ function vEntrada(){
     <label class="f" for="ccP" style="margin-top:.6rem">Contraseña (mínimo 10 caracteres)</label>${ojo("ccP","","new-password")}<label class="f" for="ccP2" style="margin-top:.6rem">Escríbala otra vez</label>${ojo("ccP2","","new-password")}
     <div class="acciones"><button class="btn">Guardar y entrar</button></div></form>`+pie;
   if(e==="creada")return cab+`<div style="text-align:center;font-size:3rem">🎉</div><h2 style="text-align:center">¡Cuenta creada!</h2><p>Su cuenta con el plan <strong>${esc(c?.plan||"")}</strong> quedó lista. El siguiente paso es registrar a su hijo o hija para empezar.</p>
-    <div class="adj" style="background:#E3F6F2;border-color:#14A38B">🎁 Su prueba gratis va hasta el <strong>${fmtL(c?.pruebaHasta||hoy())}</strong>. Úsela completa sin pagar nada; antes de que termine, la app le recuerda pagar. Con el primer pago queda cubierto el resto del mes y el mes siguiente.</div>
+    <div class="adj" style="background:#E8F1FA;border-color:#1866B0">🎁 Su prueba gratis va hasta el <strong>${fmtL(c?.pruebaHasta||hoy())}</strong>. Úsela completa sin pagar nada; antes de que termine, la app le recuerda pagar. Con el primer pago queda cubierto el resto del mes y el mes siguiente.</div>
     <div class="acciones"><button class="btn" id="entEntrar">Entrar a mi cuenta</button></div>`+pie;
   /* crear */
   return cab+`<button class="volver" data-ent="${c?.pass?"login":"inicio"}">← Volver</button><h2>Crear mi cuenta</h2>
    ${!SRV&&c?.pass?`<div class="alert">En este navegador ya hay una cuenta (${esc(ocultarCorreo(c.correo))}). En la versión de prueba solo cabe una cuenta por usuario de Claude.</div>`:""}
-   <form id="fCrear"><h3 style="color:#0B4F8A">1. Sus datos</h3>
+   <form id="fCrear"><h3 style="color:#0B508B">1. Sus datos</h3>
    <label class="f" for="crA">Nombre del acudiente</label><input type="text" id="crA" required>
    <label class="f" for="crT" style="margin-top:.6rem">Teléfono de contacto</label><input type="text" id="crT" inputmode="tel">
    <label class="f" for="crC" style="margin-top:.6rem">Correo (será su usuario)</label><input type="email" id="crC" required autocomplete="username">
    <label class="f" for="crP" style="margin-top:.6rem">Contraseña (mínimo 10 caracteres)</label>${ojo("crP","","new-password")}
    <label class="f" for="crP2" style="margin-top:.6rem">Escríbala otra vez</label>${ojo("crP2","","new-password")}
-   <h3 style="color:#0B4F8A;margin-top:1.2rem">2. Escoja su plan</h3><div class="adj" style="background:#E3F6F2;border-color:#14A38B">🎁 <strong>Los primeros 15 días son gratis</strong>, sin tarjeta. Al terminar, paga el plan escogido mes a mes, por familia y con hijos ilimitados. Puede cambiar de plan cuando quiera.</div>
+   <h3 style="color:#0B508B;margin-top:1.2rem">2. Escoja su plan</h3><div class="adj" style="background:#E8F1FA;border-color:#1866B0">🎁 <strong>Los primeros 15 días son gratis</strong>, sin tarjeta. Al terminar, paga el plan escogido mes a mes, por familia y con hijos ilimitados. Puede cambiar de plan cuando quiera.</div>
    ${PLANES.map((p,i)=>`<label class="check"><input type="radio" name="crPlan" value="${p.n}" ${(S.prePlan?p.n===S.prePlan:i===1)?"checked":""}><span><strong>${p.n} · ${p.precio} al mes</strong><br><span class="muted" style="font-size:.88rem">${p.d}</span></span></label>`).join("")}
-   ${(S.preMods||[]).length?`<div class="adj" style="background:#E8F1FA;border-color:#0B4F8A">🧩 Usted escogió en la página: <strong>${S.preMods.map(id=>MODS.find(m=>m.id===id)?.n).filter(Boolean).join(", ")}</strong>. Los módulos se pagan una sola vez; cuando entre a su cuenta los encuentra en <strong>Planes y módulos</strong> y los compra cuando quiera.</div>`:""}
-   <h3 style="color:#0B4F8A;margin-top:1.2rem">3. Autorización de datos</h3>
+   ${(S.preMods||[]).length?`<div class="adj" style="background:#E8F1FA;border-color:#0B508B">🧩 Usted escogió en la página: <strong>${S.preMods.map(id=>MODS.find(m=>m.id===id)?.n).filter(Boolean).join(", ")}</strong>. Los módulos se pagan una sola vez; cuando entre a su cuenta los encuentra en <strong>Planes y módulos</strong> y los compra cuando quiera.</div>`:""}
+   <h3 style="color:#0B508B;margin-top:1.2rem">3. Autorización de datos</h3>
    <div class="adj" style="font-size:.9rem">NeuroGuIA trata datos de salud de niños, niñas y adolescentes. Por eso, la ley exige que la autorización la dé su padre, madre o representante legal, después de escuchar la opinión del niño según su madurez, y que el uso de los datos responda siempre a su interés superior. Usted no está obligado a entregar datos sensibles. La responsable es SKYNETGENESIS S.A.S. (NIT 902.115.017-1); los datos solo se comparten con Clínica Reina Elizabeth IPS si usted lo pide al solicitar atención. Lea la <a href="#privacidad" data-legal="politica">Política de tratamiento de datos</a> y los <a href="#terminos" data-legal="terminos">Términos y condiciones</a>.</div>
    <label class="check"><input type="checkbox" id="crRep" required><span>Declaro que soy mayor de edad y padre, madre o representante legal del niño, niña o adolescente que voy a registrar.</span></label>
    <label class="check"><input type="checkbox" id="crOk" required><span>Autorizo el tratamiento de mis datos y los de mi hijo o hija, incluidos datos sensibles de salud, según la Política de tratamiento de datos.</span></label>
@@ -786,7 +786,7 @@ async function compartirApp(canal){
   if(canal==="fb"){window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(APP_WEB),"_blank","noopener");return;}
   if(canal==="copiar"){try{await navigator.clipboard.writeText(TXT_COMP);toast("Mensaje copiado: péguelo donde quiera compartirlo");}catch(e){prompt("Copie este mensaje:",TXT_COMP);}}
 }
-function panelRecomendar(){return S.demo?"":`<div class="panel noprint" style="border-color:#14A38B;background:#E3F6F2"><h2><span class="ic">📤</span>¿Conoce otra familia que lo necesite?</h2><p>Compártale NeuroGuIA: tiene 15 días gratis, sin tarjeta.</p><div class="acciones"><button class="btn" id="compNativo2">📲 Compartir</button><button class="btn wa" data-comp="wa">WhatsApp</button><button class="btn sec" data-comp="fb">Facebook</button><button class="btn sec" data-comp="copiar">Copiar enlace</button></div></div>`;}
+function panelRecomendar(){return S.demo?"":`<div class="panel noprint" style="border-color:#1866B0;background:#E8F1FA"><h2><span class="ic">📤</span>¿Conoce otra familia que lo necesite?</h2><p>Compártale NeuroGuIA: tiene 15 días gratis, sin tarjeta.</p><div class="acciones"><button class="btn" id="compNativo2">📲 Compartir</button><button class="btn wa" data-comp="wa">WhatsApp</button><button class="btn sec" data-comp="fb">Facebook</button><button class="btn sec" data-comp="copiar">Copiar enlace</button></div></div>`;}
 function pagarAnual(plan){const pl=PLANES.find(p=>p.n===plan)||PLANES.find(p=>p.n===S.cuenta?.plan)||PLANES[0];
   if(PLAY&&!S.demo){comprarPlay(PLAY_SKU_ANUAL[pl.n]);return;}
   if(SRV&&!S.demo&&playVig()){toast("Su plan se paga con Google Play y se renueva solo. Para cambiarlo: abra la app de Android o vaya a Play Store → Pagos y suscripciones.");return;}
@@ -799,7 +799,7 @@ function pagarMensualidad(){if(SRV&&!S.demo&&playVig()){toast("Su mensualidad se
   if(PLAY&&!S.demo){const e=estadoCuenta();if(e.interna){toast("Esta es una cuenta interna de SkyNet Genesis: está activa y no requiere pago.");return;}if(e.t==="activa"){toast(`Su mensualidad ya está pagada hasta el ${fmtL(e.hasta)}. Cuando venza podrá pagarla aquí con Google Play.`);return;}comprarPlay(PLAY_SKU[S.cuenta.plan]||"plan_basico");return;}
   const m=datosMensualidad();abrirPago("mensualidad",m.pl.v,`Mensualidad del plan <strong>${m.pl.n}</strong>. Con este pago queda al día hasta el <strong>${fmtL(m.hasta)}</strong>.`);S.pagoPend={tipo:"mensualidad",valor:m.pl.v,hasta:m.hasta};}
 function bannerCobro(){if(!isTit()||S.demo)return "";const e=estadoCuenta();if(e.interna)return "";
-  if(e.t==="prueba")return `<div class="adj noprint" style="border-color:#14A38B;background:#E3F6F2;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between"><span>🎁 <strong>Prueba gratis: ${e.dias===1?"hoy es el último día":"quedan "+e.dias+" días"}</strong> (hasta el ${fmtL(e.hasta)}). Si no paga, la cuenta se cierra al terminar; sus datos se conservan.</span><button class="btn small" id="pagarMes">Pagar mi plan</button></div>`;
+  if(e.t==="prueba")return `<div class="adj noprint" style="border-color:#1866B0;background:#E8F1FA;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between"><span>🎁 <strong>Prueba gratis: ${e.dias===1?"hoy es el último día":"quedan "+e.dias+" días"}</strong> (hasta el ${fmtL(e.hasta)}). Si no paga, la cuenta se cierra al terminar; sus datos se conservan.</span><button class="btn small" id="pagarMes">Pagar mi plan</button></div>`;
   if(e.t==="pendiente"){const d=Math.max(1,Math.round((new Date(e.cierra+"T12:00")-new Date(hoy()+"T12:00"))/864e5)+1);return `<div class="alert noprint" style="border-color:#C0392B;background:#FDECEA"><strong style="color:#C0392B">⚠️ Su mensualidad está pendiente: ${d===1?"hoy es el último día":"quedan "+d+" días"}.</strong> El ${fmtL(e.cierra)} a medianoche la cuenta se cierra hasta que se pague; sus datos se conservan. <div class="acciones" style="margin-top:.5rem"><button class="btn small" id="pagarMes">Pagar ahora</button><a class="btn small" style="background:#1F8A4C;color:#fff;text-decoration:none" href="https://wa.me/573044375758?text=Hola%2C%20necesito%20ayuda%20con%20el%20pago%20de%20NeuroGuIA" target="_blank" rel="noopener">Soporte por WhatsApp</a></div></div>`;}
   if(e.t==="activa"&&S.cuenta?.ciclo==="anual"&&!playVig()){const d=Math.round((new Date(e.hasta+"T12:00")-new Date(hoy()+"T12:00"))/864e5)+1;if(d<=30)return `<div class="alert noprint" style="border-color:#C0392B;background:#FDECEA"><strong style="color:#C0392B">⚠️ Su año de NeuroGuIA vence el ${fmtL(addDias(e.hasta,1))}: ${d===1?"mañana":"quedan "+d+" días"}.</strong> Ese día la cuenta se cierra si no se renueva; sus datos se conservan. <div class="acciones" style="margin-top:.5rem"><button class="btn small" data-anual="${esc(S.cuenta.plan)}">Renovar mi año</button><a class="btn small" style="background:#1F8A4C;color:#fff;text-decoration:none" href="https://wa.me/573044375758?text=Hola%2C%20necesito%20ayuda%20con%20el%20pago%20de%20NeuroGuIA" target="_blank" rel="noopener">Soporte por WhatsApp</a></div></div>`;}
   return "";}
@@ -812,7 +812,7 @@ function vCerrada(){const pl=PLANES.find(p=>p.n===S.cuenta.plan)||PLANES[0],c=S.
 /* ================= Pagos (versión de prueba) ================= */
 function abrirPago(tipo,valor,detalle){
   const d=document.getElementById("dlgPago");S.pagoPend={tipo,valor,detalle};
-  document.getElementById("pagoTxt").innerHTML=`<p><strong>Resumen de su pedido</strong></p><p>${detalle}</p><p>Total a pagar: <span class="precio">${money(valor)}</span></p><p class="muted" style="font-size:.88rem">Revise que todo esté bien antes de continuar.</p>`+(S.demo?`<p>Está en la demostración: aquí no se cobra nada. Para comprar, cree su cuenta: el pedido se paga ${PLAY?"con Google Play":"con todos los medios de pago (tarjeta, PSE, Nequi, llave Bre-B)"}.</p>`:SRV?`<p class="muted" style="font-size:.9rem">Se abrirá la pasarela segura de pago. Puede pagar con tarjeta débito o crédito, PSE, Nequi o llave Bre-B.</p>`:`<div class="alert" style="border-color:#1867B0">Versión de prueba en Claude: el cobro con Bold se conecta al publicar la app. Aquí puede simular el pago aprobado para probar lo que recibe la familia.</div>`);
+  document.getElementById("pagoTxt").innerHTML=`<p><strong>Resumen de su pedido</strong></p><p>${detalle}</p><p>Total a pagar: <span class="precio">${money(valor)}</span></p><p class="muted" style="font-size:.88rem">Revise que todo esté bien antes de continuar.</p>`+(S.demo?`<p>Está en la demostración: aquí no se cobra nada. Para comprar, cree su cuenta: el pedido se paga ${PLAY?"con Google Play":"con todos los medios de pago (tarjeta, PSE, Nequi, llave Bre-B)"}.</p>`:SRV?`<p class="muted" style="font-size:.9rem">Se abrirá la pasarela segura de pago. Puede pagar con tarjeta débito o crédito, PSE, Nequi o llave Bre-B.</p>`:`<div class="alert" style="border-color:#1866B0">Versión de prueba en Claude: el cobro con Bold se conecta al publicar la app. Aquí puede simular el pago aprobado para probar lo que recibe la familia.</div>`);
   document.getElementById("pagoAcc").innerHTML=S.demo?`<button class="btn" value="crear">Crear mi cuenta</button><button class="btn sec" value="cancel">Seguir mirando</button>`:(SRV?`<button class="btn" value="ok">Pagar ${money(valor)}</button><button class="btn sec" value="cancel">Cancelar</button>`:`<button class="btn" value="ok">Simular pago aprobado</button><button class="btn sec" value="cancel">Cancelar</button>`);
   d.showModal();
 }
@@ -1137,12 +1137,12 @@ function vBien(){
     const msg=r.carga<=33?["Su carga es manejable. Siga cuidando sus espacios de descanso.","b"]:r.carga<=60?["Está cargando mucho. Comparta turnos de cuidado, pida apoyo y reserve un tiempo para usted cada semana.","m"]:["Su carga es alta. Le recomendamos hablar con un profesional; la orientación familiar de la IPS puede ayudarle.","a"];
     let off=0;const bloques=BIEN.map(([t,items])=>{const vals=items.map((it,j)=>({it,v:+u.sc[off+j]||0}));off+=items.length;const pos=vals.filter(x=>x.it[1]>0),neg=vals.filter(x=>x.it[1]<0);
       const bien=Math.round((pos.reduce((a,x)=>a+x.v,0)+neg.reduce((a,x)=>a+3-x.v,0))/(vals.length*3)*100);
-      return `<div class="bloque-b"><h3>${t}</h3><div class="barra-b"><i style="width:${bien}%;background:${bien>=67?"#14A38B":bien>=40?"#1867B0":"#C0392B"}"></i></div><span class="muted" style="font-size:.85rem">${bien}% de bienestar en este aspecto</span></div>`;}).join("");
+      return `<div class="bloque-b"><h3>${t}</h3><div class="barra-b"><i style="width:${bien}%;background:${bien>=67?"#1866B0":bien>=40?"#1866B0":"#C0392B"}"></i></div><span class="muted" style="font-size:.85rem">${bien}% de bienestar en este aspecto</span></div>`;}).join("");
     res=`<div class="panel c1"><h2><span class="ic">💚</span>Resultado del ${fmtL(u.fecha)}</h2>
      <div class="stat"><div><strong>${r.fort}%</strong>sus fortalezas</div><div><strong>${r.carga}%</strong>su nivel de carga</div></div>
      <p style="margin-top:.8rem"><span class="lvl ${msg[1]}">${msg[1]==="b"?"Bien":msg[1]==="m"?"Atención":"Carga alta"}</span> ${msg[0]}</p>${bloques}
      ${(+u.sc[crit]||0)>=2?`<div class="alert"><strong>Usted no tiene que pasar por esto solo.</strong> Si se siente sin esperanza, busque ayuda hoy: hable con alguien de confianza o escriba a la IPS por WhatsApp. Si siente que podría hacerse daño, llame al 123 o acuda a urgencias.</div>`:""}
-     ${r.carga>33?`<div class="adj" style="background:#E3F6F2;border-color:#14A38B"><strong>Cuidarse también es cuidar.</strong> Su nivel de carga sugiere que le vendría bien apoyo para usted. Clínica Reina Elizabeth IPS tiene psicología para cuidadores, presencial o por telemedicina.<div class="acciones"><button class="btn" id="openIps" data-psico="1">Pedir cita de psicología para mí</button></div></div>`:""}
+     ${r.carga>33?`<div class="adj" style="background:#E8F1FA;border-color:#1866B0"><strong>Cuidarse también es cuidar.</strong> Su nivel de carga sugiere que le vendría bien apoyo para usted. Clínica Reina Elizabeth IPS tiene psicología para cuidadores, presencial o por telemedicina.<div class="acciones"><button class="btn" id="openIps" data-psico="1">Pedir cita de psicología para mí</button></div></div>`:""}
      ${B.length>1?`<p class="muted" style="margin-top:.8rem">Meses anteriores: ${B.slice(0,-1).map(b=>{const x=puntBien(b.sc);return `${mesTxt(b.fecha)}: carga ${x.carga}%, fortalezas ${x.fort}%`}).join(" · ")}</p>`:""}</div>`;}
   let i=0;
   return res+`<div class="panel"><h2><span class="ic">📝</span>¿Cómo está usted este mes?</h2><p class="muted">Responda pensando en las últimas semanas: 0 = Nunca, 1 = A veces, 2 = Con frecuencia, 3 = Casi siempre. Solo usted ve estas respuestas.</p><form id="fBienestar">
@@ -1194,7 +1194,7 @@ function vMeds(){
    ${k.meds.length?k.meds.map(m=>`<div class="adj"><div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap"><strong>${esc(m.nombre)}${m.activo?"":" <span class='muted'>(suspendido)</span>"}</strong><span>${esc(m.dosis)}</span></div>
     <div class="muted" style="font-size:.92rem">${m.horas.length?`${m.horas.length} ${m.horas.length===1?"vez":"veces"} al día: ${m.horas.map(esc).join(" · ")}`:"Solo si lo necesita"}${m.medico?` · Formuló: ${esc(m.medico)}`:""}${m.ind?` · ${esc(m.ind)}`:""}</div>
     <div class="acciones" style="margin-top:.5rem">${m.horas.length&&m.activo?`<button class="btn sec small" data-icsmed="${m.id}">⏰ Agregar a la alarma del celular</button>`:""}${isTit()?`<button class="btn sec small" data-medtog="${m.id}">${m.activo?"Suspender":"Reactivar"}</button>`:""}</div></div>`).join(""):`<p class="empty">Aún no hay medicamentos registrados.</p>`}
-   ${isTit()?`<form id="fMed" style="margin-top:1rem"><h3 style="color:#0B4F8A">＋ Agregar medicamento</h3><div class="alert" style="border-color:#1867B0">Copie exactamente lo que dice la fórmula médica. No cambie ni suspenda un medicamento sin consultar al médico.</div>
+   ${isTit()?`<form id="fMed" style="margin-top:1rem"><h3 style="color:#0B508B">＋ Agregar medicamento</h3><div class="alert" style="border-color:#1866B0">Copie exactamente lo que dice la fórmula médica. No cambie ni suspenda un medicamento sin consultar al médico.</div>
    <label class="f" for="mN">Nombre del medicamento</label><input type="text" id="mN" required placeholder="Como aparece en la fórmula">
    <div class="row" style="margin-top:.6rem"><div style="flex:0 1 140px"><label class="f" for="mC">Cantidad por toma</label><input type="number" id="mC" min="0.25" step="0.25" required placeholder="Ej. 2"></div>
     <div><label class="f" for="mU">Unidad</label><select id="mU">${UNIDADES.map(u=>`<option>${u}</option>`).join("")}</select></div></div>
@@ -1328,12 +1328,12 @@ function buildPDF(title,blocks){
   const need=h=>{if(y+h>H-56){doc.addPage();y=M;}};
   const text=(s0,size,bold,indent=0,color=[30,30,30])=>{const s=String(s0??"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,"").replace(/[→]/g,"->").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[^\u0000-\u00FF€•–—…]/g,"");doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(...color);
     doc.splitTextToSize(s,W-2*M-indent).forEach(l=>{need(size*1.4);doc.text(l,M+indent,y);y+=size*1.4;});};
-  doc.setFillColor(11,79,138);doc.rect(0,0,W,10,"F");doc.setFillColor(20,163,139);doc.rect(0,10,W,3,"F");
+  doc.setFillColor(11,79,138);doc.rect(0,0,W,10,"F");doc.setFillColor(24,102,176);doc.rect(0,10,W,3,"F");
   text("NeuroGuIA",10,true,0,[11,79,138]);y+=4;text(title,18,true);y+=6;
   blocks.forEach(b=>{
-    if(b.h){y+=10;need(30);doc.setFillColor(232,241,250);doc.roundedRect(M-6,y-14,W-2*M+12,20,4,4,"F");doc.setFillColor(20,163,139);doc.rect(M-6,y-14,4,20,"F");text(b.h,12.5,true,0,[11,79,138]);y+=4;}
+    if(b.h){y+=10;need(30);doc.setFillColor(232,241,250);doc.roundedRect(M-6,y-14,W-2*M+12,20,4,4,"F");doc.setFillColor(24,102,176);doc.rect(M-6,y-14,4,20,"F");text(b.h,12.5,true,0,[11,79,138]);y+=4;}
     if(b.chart&&b.chart.items&&b.chart.items.length){const it=b.chart.items,hC=130,max=Math.max(1,...it.map(x=>x.n)),bw=Math.min(60,(W-2*M)/it.length);need(hC+30);const y0=y+hC;doc.setDrawColor(220,229,238);doc.line(M,y0,W-M,y0);
-      it.forEach((x,i)=>{const bh=(x.n/max)*(hC-24),bx=M+i*bw+bw*0.15;doc.setFillColor(20,163,139);doc.roundedRect(bx,y0-bh,bw*0.7,Math.max(bh,0.5),2,2,"F");doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(30,30,30);doc.text(String(x.n),bx+bw*0.35,y0-bh-4,{align:"center"});doc.setFont("helvetica","normal");doc.setTextColor(110,110,110);doc.text(String(x.label).slice(0,9),bx+bw*0.35,y0+11,{align:"center"});});y=y0+24;}
+      it.forEach((x,i)=>{const bh=(x.n/max)*(hC-24),bx=M+i*bw+bw*0.15;doc.setFillColor(24,102,176);doc.roundedRect(bx,y0-bh,bw*0.7,Math.max(bh,0.5),2,2,"F");doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(30,30,30);doc.text(String(x.n),bx+bw*0.35,y0-bh-4,{align:"center"});doc.setFont("helvetica","normal");doc.setTextColor(110,110,110);doc.text(String(x.label).slice(0,9),bx+bw*0.35,y0+11,{align:"center"});});y=y0+24;}
     if(b.p)text(b.p,11,false);
     if(b.ul)b.ul.forEach(li=>{need(16);doc.setFont("helvetica","normal");doc.setFontSize(11);doc.text("•",M+4,y);text(li,11,false,16);y+=2;});
     if(b.small){y+=10;text(b.small,9,false,0,[110,110,110]);}
@@ -1469,7 +1469,7 @@ function vMetas(){
   return `<div class="panel c2"><h2><span class="ic">🏁</span>Metas de ${esc(k.nombre.split(" ")[0])}</h2><p class="muted">Pocas metas, concretas y medibles. Por ejemplo: "Pedir ayuda con palabras en 4 de 5 ocasiones". La IPS también puede proponerlas en sus notas.</p>
    ${M.length?M.map(m=>`<div class="adj"><div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap"><strong>${esc(m.texto)}</strong><span class="muted" style="font-size:.85rem">${esc(m.origen||"Familia")} · desde ${fmtL(m.fecha)}</span></div>
     <div class="chips" style="margin-top:.5rem">${EST_META.map(s=>`<button class="btn ${m.estado===s?"":"sec"} small" data-meta="${m.id}" data-est="${s}">${s==="Logrado"?"🏆 ":""}${s}</button>`).join("")}<button class="btn peligro small" data-metadel="${m.id}">Quitar</button></div>${m.logrado?`<p class="muted" style="font-size:.85rem;margin:.4rem 0 0">Logrado el ${fmtL(m.logrado)} 🎉</p>`:""}</div>`).join(""):`<p class="empty">Aún no hay metas.</p>`}
-   ${(()=>{if(!isTit())return "";const ya=new Set(M.map(m=>m.texto));const P=[...new Set((S.evol?.[k.id]||[]).flatMap(e=>String(e.metas||"").split("\n").map(x=>x.trim()).filter(Boolean)))].filter(t=>!ya.has(t));return P.length?`<div class="adj" style="background:#E8F1FA;border-color:#0B4F8A"><strong>🩺 Metas propuestas por la IPS</strong><ul style="margin:.4rem 0 0">${P.map(t=>`<li style="margin:.3rem 0">${esc(t)} <button class="btn sec small" data-addmeta="${esc(t)}" data-kid="${esc(k.id)}">Agregar a mis metas</button></li>`).join("")}</ul></div>`:"";})()}
+   ${(()=>{if(!isTit())return "";const ya=new Set(M.map(m=>m.texto));const P=[...new Set((S.evol?.[k.id]||[]).flatMap(e=>String(e.metas||"").split("\n").map(x=>x.trim()).filter(Boolean)))].filter(t=>!ya.has(t));return P.length?`<div class="adj" style="background:#E8F1FA;border-color:#0B508B"><strong>🩺 Metas propuestas por la IPS</strong><ul style="margin:.4rem 0 0">${P.map(t=>`<li style="margin:.3rem 0">${esc(t)} <button class="btn sec small" data-addmeta="${esc(t)}" data-kid="${esc(k.id)}">Agregar a mis metas</button></li>`).join("")}</ul></div>`:"";})()}
    ${isTit()?`<form id="fMeta" class="row" style="align-items:end;margin-top:.8rem"><div><label class="f" for="mtT">Nueva meta</label><input type="text" id="mtT" required placeholder="Ej. Dormir antes de las 9 p. m. 5 noches por semana"></div><div><button class="btn">Agregar meta</button></div></form>`:""}</div>`;
 }
 function asistenciaDe(k,dias){let a=0,f=0;const [d0]=rango(dias);(k.recs||[]).filter(r=>/Terapia|Cita/.test(r.tipo)).forEach(r=>{a+=(r.hechos||[]).filter(x=>x>=d0).length;f+=(r.faltas||[]).filter(x=>x>=d0).length;});return {a,f,pct:a+f?Math.round(a/(a+f)*100):null};}
@@ -1547,8 +1547,8 @@ function vNegocio(d){
    <div class="stat"><div><strong>${F.length}</strong>familias registradas</div><div><strong>${prueba}</strong>en prueba gratis</div><div><strong>${activas}</strong>pagando al día</div><div><strong>${pend}</strong>con pago pendiente</div><div><strong>${cerr}</strong>cerradas</div></div>
    <div class="stat" style="margin-top:.6rem"><div><strong>${conv===null?"—":conv+"%"}</strong>de las pruebas terminadas pasaron a pagar</div><div><strong>${cancel}</strong>cancelaciones (pagaron y dejaron de pagar)</div><div><strong>${money(ing(mes))}</strong>ingresos de este mes</div><div><strong>${money(mrr)}</strong>ingreso mensual esperado (familias activas)</div></div>
    <h3 style="margin-top:1rem">Ingresos de los últimos 6 meses</h3>
-   <div style="display:flex;gap:.5rem;align-items:flex-end;height:150px;border-bottom:1px solid #DCE5EE;padding-top:1rem">${barras.map(b=>`<div style="flex:1;text-align:center"><div style="font-size:.75rem;font-weight:700">${b.v?money(b.v):""}</div><div style="background:#14A38B;border-radius:6px 6px 0 0;height:${Math.round(b.v/mx*110)}px"></div><div class="muted" style="font-size:.75rem">${new Date(b.m+"-15T12:00").toLocaleDateString("es-CO",{month:"short"})}</div></div>`).join("")}</div>
-   <h3 style="margin-top:1rem">Familias activas por plan</h3><p>${Object.entries(porPlan).map(([p,n])=>`<span class="badge" style="background:#E8F1FA;color:#0B4F8A">${esc(p)}: ${n}</span>`).join(" ")||"Aún no hay familias pagando."}</p>
+   <div style="display:flex;gap:.5rem;align-items:flex-end;height:150px;border-bottom:1px solid #DCE5EE;padding-top:1rem">${barras.map(b=>`<div style="flex:1;text-align:center"><div style="font-size:.75rem;font-weight:700">${b.v?money(b.v):""}</div><div style="background:#1866B0;border-radius:6px 6px 0 0;height:${Math.round(b.v/mx*110)}px"></div><div class="muted" style="font-size:.75rem">${new Date(b.m+"-15T12:00").toLocaleDateString("es-CO",{month:"short"})}</div></div>`).join("")}</div>
+   <h3 style="margin-top:1rem">Familias activas por plan</h3><p>${Object.entries(porPlan).map(([p,n])=>`<span class="badge" style="background:#E8F1FA;color:#0B508B">${esc(p)}: ${n}</span>`).join(" ")||"Aún no hay familias pagando."}</p>
    <p class="muted" style="font-size:.85rem">No incluye cuentas internas ni el pago de prueba de $1.000. La conversión mide las familias cuya prueba ya terminó.</p></div>`;
 }
 /* ---- Derechos y trámites ---- */
@@ -1594,7 +1594,7 @@ const RUTA=[["Entender el diagnóstico","Un diagnóstico no cambia a su hijo: le
 function vRuta(){
   const k=kid(),c=S.cuenta||{},hechas=c.ruta||{};const ini=c.rutaInicio||k?.inicio||hoy();const sem=Math.min(12,Math.floor((new Date(hoy()+"T12:00")-new Date(ini+"T12:00"))/(7*864e5))+1);
   const n=Object.keys(hechas).length;
-  return `<div class="panel c1"><h2><span class="ic">🧭</span>Ruta de 12 semanas</h2><p>Un paso por semana para las familias que empiezan. Cada semana trae una idea corta y una tarea práctica. Va en la semana <strong>${sem}</strong> y ha completado <strong>${n} de 12</strong>.</p><div style="background:#E8F1FA;border-radius:999px;height:12px;overflow:hidden"><div style="background:#14A38B;height:100%;width:${Math.round(n/12*100)}%"></div></div></div>
+  return `<div class="panel c1"><h2><span class="ic">🧭</span>Ruta de 12 semanas</h2><p>Un paso por semana para las familias que empiezan. Cada semana trae una idea corta y una tarea práctica. Va en la semana <strong>${sem}</strong> y ha completado <strong>${n} de 12</strong>.</p><div style="background:#E8F1FA;border-radius:999px;height:12px;overflow:hidden"><div style="background:#1866B0;height:100%;width:${Math.round(n/12*100)}%"></div></div></div>
   ${RUTA.map(([t,l,ta],i)=>{const s=i+1,abierta=s<=sem,ok=!!hechas[s];return `<div class="panel" style="${abierta?"":"opacity:.55"}"><h2 style="font-size:1.1rem"><span class="ic">${ok?"✅":abierta?"📍":"🔒"}</span>Semana ${s}: ${t}</h2>${abierta?`<p>${esc(l)}</p><p><strong>Tarea:</strong> ${esc(ta)}</p>${isTit()?`<div class="acciones"><button class="btn ${ok?"sec":""} small" data-ruta="${s}">${ok?"Marcar como pendiente":"¡Hecho!"}</button></div>`:""}`:`<p class="muted">Se abre en la semana ${s}.</p>`}</div>`;}).join("")}`;
 }
 /* ---- Enlace para el docente ---- */
@@ -1613,7 +1613,7 @@ function panelDocente(){
 async function cargarObs(kidId){try{const d=await DB.doc(`${BASE}/obs_${kidId}`).get();S.obs=d.exists?(d.data().entries||[]):[];}catch(e){S.obs=[];}try{S.enlacesDoc=await api("GET","/api/docente/enlaces");}catch(e){S.enlacesDoc=[];}if(S.view==="Documentos")renderSuave();}
 async function cargarDocentePublico(){try{S.docInfo=await api("GET","/api/docente/info/"+encodeURIComponent(S.docenteTok));}catch(e){S.docInfo={error:e.message};}render();}
 function vDocentePublico(){
-  const I=S.docInfo;const cab=`<div class="entrada" style="max-width:620px"><h1>🧩 Neuro<span style="color:#14A38B">GuIA</span></h1><p class="lema">Observaciones del colegio</p>`;
+  const I=S.docInfo;const cab=`<div class="entrada" style="max-width:620px"><h1>🧩 Neuro<span style="color:#1866B0">GuIA</span></h1><p class="lema">Observaciones del colegio</p>`;
   if(!I)return cab+`<p class="muted">Cargando…</p></div>`;
   if(I.error)return cab+`<div class="alert">${esc(I.error)}</div></div>`;
   if(S.docEnviado)return cab+`<h2>¡Gracias, ${esc(I.docente)}!</h2><p>Su observación llegó a la familia de ${esc(I.nino)}. Puede usar el mismo enlace la próxima semana.</p></div>`;

@@ -1,6 +1,6 @@
 {"id":"/","name":"NeuroGuIA","short_name":"NeuroGuIA",
  "description":"Acompañamiento para familias de niños con autismo, TDAH u otras condiciones del neurodesarrollo: diario, plan de crisis, medicamentos con alarma, evaluación mensual y documentos para el colegio.",
- "start_url":"/","scope":"/","display":"standalone","orientation":"portrait","background_color":"#F4F8FB","theme_color":"#0B4F8A","lang":"es-CO","dir":"ltr",
+ "start_url":"/","scope":"/","display":"standalone","orientation":"portrait","background_color":"#F4F8FB","theme_color":"#0B508B","lang":"es-CO","dir":"ltr",
  "categories":["health","medical","education","lifestyle"],
  "icons":[{"src":"icono-192.png","sizes":"192x192","type":"image/png"},{"src":"icono-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icono-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
  "screenshots":[
