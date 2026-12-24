@@ -641,6 +641,14 @@ function snapshotKid(k){return {id:k.id,nombre:k.nombre,edad:k.edad||"",nivel:k.
   evals:clone(k.evals||[]),resultados:clone(k.resultados||[]),meds:clone(k.meds||[]),efectos:clone(k.efectos||[]),
   diario:clone(k.diario.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)).slice(0,60)),actualizado:new Date().toISOString(),
   stats:statsOf(k,30),prev:statsOf(k,30,30),preguntas:k.preguntas||"",crisisPlan:clone(k.crisisPlan||{})};}
+async function verLecturas(){
+  const box=document.getElementById("lectBox");if(!box)return;box.innerHTML=`<p class="muted">Cargando…</p>`;
+  try{const L=await api("GET","/api/lecturas");if(!Array.isArray(L))throw new Error("respuesta");
+    const quien=x=>x.rol==="ips"?esc(x.nombre||"Profesional")+" · Clínica Reina Elizabeth IPS":"Administración de NeuroGuIA";
+    const cuando=f=>{try{return new Date(f).toLocaleString("es-CO",{timeZone:"America/Bogota",dateStyle:"medium",timeStyle:"short"});}catch(e){return f;}};
+    box.innerHTML=L.length?`<p class="muted" style="font-size:.9rem">Cada consulta queda registrada (una marca por persona cada hora).</p><div class="tablewrap"><table><tr><th>Fecha</th><th>Quién</th><th>Qué consultó</th></tr>${L.map(x=>`<tr><td>${esc(cuando(x.fecha))}</td><td>${quien(x)}</td><td>${esc(x.que||"")}</td></tr>`).join("")}</table></div>`:`<p class="muted">Nadie ha consultado todavía la historia de su familia.</p>`;
+  }catch(e){box.innerHTML=`<p class="muted">No se pudo cargar ahora. Intente de nuevo.</p><button class="btn sec small" id="verLect">Reintentar</button>`;}
+}
 async function syncIps(){
   if(S.demo)return true;
   if(S.mode!=="nube")return true;
@@ -1449,7 +1457,7 @@ function vIps(){
   <div class="panel"><h2>Historia compartida con la IPS</h2>
    <label style="display:flex;gap:.6rem;align-items:flex-start"><input type="checkbox" id="shareKid" ${k.compartir?"checked":""} style="margin-top:.35rem">
    <span>Compartir la historia de ${esc(k.nombre)} (evaluaciones, estudios y resultados, medicamentos y diario) con los profesionales de Clínica Reina Elizabeth IPS, para que puedan revisarla y escribir su evolución.</span></label>
-   <p class="muted" style="font-size:.9rem;margin-top:.5rem">${k.compartir?"La IPS ve la versión más reciente cada vez que usted registra algo.":"Mientras esté desactivado, la IPS no ve la historia."} Puede desactivarlo cuando quiera.</p></div>
+   <p class="muted" style="font-size:.9rem;margin-top:.5rem">${k.compartir?"La IPS ve la versión más reciente cada vez que usted registra algo.":"Mientras esté desactivado, la IPS no ve la historia."} Puede desactivarlo cuando quiera.</p>${SRV&&!S.demo&&isTit()?`<div id="lectBox" style="margin-top:.6rem"><button class="btn sec small" id="verLect">Ver quién ha consultado la historia</button></div>`:""}</div>
   <div class="panel"><h2>Notas de seguimiento de la IPS</h2>${evolHTML(S.evol[k.id]||[],k.id,k.nombre)}</div>
   <div class="panel"><h2>Mis solicitudes</h2>${sol.length?`<div class="tablewrap"><table><tr><th>Fecha</th><th>Hijo</th><th>Servicio</th><th>Estado</th></tr>${sol.map(x=>{const st=S.estados[x.id];return `<tr><td>${fmt(x.fecha)}</td><td>${esc(x.hijo)}</td><td>${esc(x.esp)}<br><span class="muted">${esc(x.mod)} · ${x.incluida?"Incluida en Premium":"Particular"}</span></td><td><strong>${esc(st?.estado||"Recibida, por confirmar")}</strong>${st?.nota?`<br><span class="muted">${esc(st.nota)}</span>`:""}</td></tr>`}).join("")}</table></div>`:`<p class="empty">Aún no ha solicitado atención.</p>`}
    <p class="muted" style="font-size:.88rem;margin-top:.6rem">Las solicitudes llegan al Panel IPS dentro de NeuroGuIA. En esta versión de prueba no se envía correo ni WhatsApp; eso se activará en la versión publicada.</p></div>`;
@@ -1745,7 +1753,8 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const k=kid();
   if(b.dataset.view){document.body.classList.remove("menu-abierto");if(!S.demo&&(OCULTO[S.cuenta?.plan]||[]).includes(b.dataset.view)){S.view="Planes y módulos";saveUI();render();window.scrollTo(0,0);toast(b.dataset.view+" está incluida desde el plan Esencial. Puede cambiar de plan aquí.");return;}S.view=b.dataset.view;saveUI();render();window.scrollTo(0,0);return;}
   if(b.id==="demo"){cargarEjemplo();return;}
-  if(b.id==="btnCompartir"){document.getElementById("dlgComp").showModal();return;}   if(b.id==="compNativo"||b.id==="compNativo2"){compartirApp("nativo");return;}   if(b.dataset.comp){compartirApp(b.dataset.comp);return;}   if(b.id==="btnUrg"||b.dataset.urg){document.getElementById("dlgUrg").showModal();return;}
+  if(b.id==="btnCompartir"){document.getElementById("dlgComp").showModal();return;}
+  if(b.id==="verLect"){verLecturas();return;}   if(b.id==="compNativo"||b.id==="compNativo2"){compartirApp("nativo");return;}   if(b.dataset.comp){compartirApp(b.dataset.comp);return;}   if(b.id==="btnUrg"||b.dataset.urg){document.getElementById("dlgUrg").showModal();return;}
   if(b.id==="btnCrisis"){S.view="Plan de crisis";saveUI();render();window.scrollTo(0,0);return;}
   if(b.id==="pdfCrisis"){pdfCrisis();return;}
   if(b.id==="diaMas"){S.diaMas=true;render();return;}
@@ -1793,7 +1802,7 @@ document.addEventListener("change",e=>{
   if(el.dataset.preg!==undefined){k.preguntas=el.value;save();return;}
   if(el.dataset.estado){const [fid,sid]=el.dataset.estado.split("|");cambiarEstado(fid,sid,"estado",el.value);return;}
   if(el.dataset.nota){const [fid,sid]=el.dataset.nota.split("|");cambiarEstado(fid,sid,"nota",el.value);return;}
-  if(el.id==="shareKid"){k.compartir=el.checked;S.needSync=true;save();render();toast(el.checked?"Historia compartida con la IPS":"La IPS ya no ve esta historia");return;}
+  if(el.id==="shareKid"){const on=el.checked;k.compartir=on;save();render();syncIps().then(ok=>{if(ok)toast(on?"Historia compartida con la IPS":"Listo: la IPS ya no ve esta historia");else{S.needSync=true;toast("No se pudo aplicar el cambio ahora. Se reintentará solo; revise su conexión.",1);}});return;}
   if(el.dataset.toma){if(el.checked)k.tomas[el.dataset.toma]=true;else delete k.tomas[el.dataset.toma];save();render();return;}
   if(el.dataset.rec){const r=k.recs.find(x=>x.id===el.dataset.rec);r.hechos=r.hechos||[];r.hechos=el.checked?[...r.hechos,hoy()]:r.hechos.filter(x=>x!==hoy());save();render();return;}
   if(el.dataset.doc){k.docSel[el.dataset.doc]=el.checked;save();render();return;}
