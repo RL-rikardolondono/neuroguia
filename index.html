@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
 :root{
   color-scheme:light;
@@ -615,7 +615,7 @@ async function init(){
     else if(S.perfil?.tipo==="cuidador")S.perfil={tipo:"titular"};
     cargarCuidadores();cargarContenido();
     const ref=new URLSearchParams(location.search).get("bold-order-id");
-    if(ref){history.replaceState(null,"",location.pathname);api("POST","/api/bold/volver",{ref}).then(async j=>{await refrescarSesion();toast(j.estado==="aplicado"?"¡Pago recibido! Su cuenta ya está al día.":j.estado==="revisar"?"Recibimos su pago y lo estamos revisando. Le avisaremos.":"Su pago está en proceso. En unos minutos se verá aplicado.",j.estado==="revisar");}).catch(()=>{});}
+    if(ref){history.replaceState(null,"",location.pathname);api("POST","/api/bold/volver",{ref}).then(async j=>{await refrescarSesion();toast(j.estado==="aplicado"?"¡Pago recibido! Su cuenta ya está al día.":j.estado==="revisar"?"Recibimos su pago y lo estamos revisando. Le avisaremos.":"Su pago está en proceso. En unos minutos se verá aplicado.",j.estado==="revisar");}).catch(()=>toast("Recibimos su regreso de Bold. Si ya pagó, NO pague otra vez: el pago se aplica en unos minutos.",1));}
   }
   render();
 }
@@ -634,7 +634,7 @@ async function flush(){
     const lim=new Date(Date.now()-120*864e5).toISOString().slice(0,10);for(const t in b.tomas)if(t.slice(0,10)<lim)delete b.tomas[t];
     try{await DB.doc(`${BASE}/hijo_${id}`).set(b);}catch(e){saveErr(e);dirty.add(id);setTimeout(soon,15000);}}
   const cta=dirtyCta;
-  if(dirtyCta){dirtyCta=false;try{await DB.doc(`${BASE}/cuenta`).set(clone(S.cuenta));}catch(e){saveErr(e);}}
+  if(dirtyCta){dirtyCta=false;try{await DB.doc(`${BASE}/cuenta`).set(clone(S.cuenta));}catch(e){saveErr(e);dirtyCta=true;setTimeout(soon,15000);}}
   if(cta||ids.some(id=>S.kids.find(x=>x.id===id)?.compartir)||S.needSync){S.needSync=false;await syncIps();}
 }
 function snapshotKid(k){return {id:k.id,nombre:k.nombre,edad:k.edad||"",nivel:k.nivel,grado:k.grado||"",colegio:k.colegio||"",
@@ -683,11 +683,12 @@ async function cambiarEstado(fid,sid,campo,valor){
 async function abrirPaciente(fid,kidId){
   if(S.demo){S.panelPac={fid,kidId};S.evolAdmin=(S.evol[kidId]||[]).slice();render();window.scrollTo(0,0);return;}
   S.panelPac={fid,kidId};S.evolAdmin=null;render();window.scrollTo(0,0);
-  try{const c=await DB.doc(`ipsres/${fid}/evol/${kidId}`).get();S.evolAdmin=c.exists?clone(c.data().entries||[]):[];}catch(e){S.evolAdmin=[];toast("No se pudieron cargar las evoluciones.");}
+  try{const c=await DB.doc(`ipsres/${fid}/evol/${kidId}`).get();S.evolAdmin=c.exists?clone(c.data().entries||[]):[];}catch(e){S.evolAdmin=false;toast("No se pudieron cargar las evoluciones. Vuelva a abrir al paciente antes de escribir.",1);}
   render();
 }
 async function guardarEvol(ev){
   if(S.demo){const {kidId}=S.panelPac;S.evol[kidId]=[...(S.evol[kidId]||[]),ev];S.evolAdmin=S.evol[kidId].slice();render();toast("Evolución guardada (demostración)");return;}
+  if(S.evolAdmin===false||S.evolAdmin===null){toast("Primero deben cargar las evoluciones del paciente. Vuelva a abrirlo.",1);return;}
   const {fid,kidId}=S.panelPac;const lista=[...(S.evolAdmin||[]),ev];
   try{await DB.doc(`ipsres/${fid}/evol/${kidId}`).set({kidId,entries:lista});S.evolAdmin=lista;
     const fam=S.ipsAll.find(x=>x.id===fid),st=S.estadosAll[fid]||{};for(const s of (fam?.solicitudes||[]).filter(s=>s.kidId===kidId&&!["Atendida","Cancelada"].includes(st[s.id]?.estado)))await cambiarEstado(fid,s.id,"estado","Atendida");
@@ -1073,7 +1074,7 @@ function vPaciente(){
    <label class="f" for="eMt" style="margin-top:.6rem">Metas propuestas para la familia (una por línea)</label><textarea id="eMt" placeholder="Ej. Usar la agenda visual todas las mañanas"></textarea>
    <div class="row" style="margin-top:.6rem"><div style="flex:0 1 220px"><label class="f" for="eX">Próximo control</label><input type="date" id="eX"></div></div>
    <button class="btn" style="margin-top:.8rem">Guardar evolución</button></form></div>
-  <div class="panel"><h2>Evoluciones anteriores</h2>${S.evolAdmin===null?`<p class="muted">Cargando…</p>`:evolHTML(S.evolAdmin,kidId,p.nombre)}</div>
+  <div class="panel"><h2>Evoluciones anteriores</h2>${S.evolAdmin===null?`<p class="muted">Cargando…</p>`:S.evolAdmin===false?`<p class="muted">No se pudieron cargar. Vuelva a abrir al paciente.</p>`:evolHTML(S.evolAdmin,kidId,p.nombre)}</div>
   <div class="panel"><h2>Evaluaciones de los padres</h2>${progresoHTML(ev,D)}</div>
   <div class="panel"><h2>Estudios y resultados</h2>${(p.resultados||[]).length?p.resultados.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(r=>`<div class="adj"><strong>${esc(r.nombre)}</strong> <span class="muted">${fmt(r.fecha)} · ${esc(r.tipo)}${r.lugar?" · "+esc(r.lugar):""}</span>${r.resultado?`<p style="margin:.3rem 0 0">${esc(r.resultado)}</p>`:""}${r.conclusion?`<p style="margin:.3rem 0 0"><em>${esc(r.conclusion)}</em></p>`:""}</div>`).join(""):`<p class="empty">Sin resultados registrados.</p>`}</div>
   <div class="panel"><h2>Medicamentos</h2>${(p.meds||[]).length?`<ul>${p.meds.map(m=>`<li>${esc(m.nombre)} ${esc(m.dosis)} (${m.horas.map(esc).join(", ")})${m.activo?"":" — suspendido"}</li>`).join("")}</ul>`:`<p class="muted">Ninguno registrado.</p>`}
@@ -1971,7 +1972,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button");i
   if(b.dataset.sblq){const blq=b.dataset.v==="1";const m=blq?prompt("Motivo del bloqueo (obligatorio):"):"";if(blq&&!m)return;supAccion("/api/super/bloquear",{usuario:b.dataset.sblq,bloquear:blq,motivo:m},blq?"Cuenta bloqueada":"Cuenta desbloqueada");return;}
   if(b.dataset.srev){const m=prompt("Motivo (obligatorio):");if(!m)return;supAccion("/api/super/revisar",{pago_id:b.dataset.srev,motivo:m},"Pago revisado");return;}
   if(b.id==="supPrueba"){try{const j=await api("POST","/api/bold/firma",{tipo:"prueba"});abrirBold(j);}catch(er){toast(er.message,1);}return;}
-  if(b.id==="supResp"){try{const r=await fetch(API+"/api/super/respaldo",{headers:{authorization:"Bearer "+TOK}});const t=await r.text();await save_(`NeuroGuIA-respaldo-${hoy()}.json`,t);}catch(er){toast("No se pudo descargar el respaldo",1);}return;}
+  if(b.id==="supResp"){try{const r=await fetch(API+"/api/super/respaldo",{headers:{authorization:"Bearer "+TOK}});if(!r.ok)throw new Error("respaldo "+r.status);const t=await r.text();await save_(`NeuroGuIA-respaldo-${hoy()}.json`,t);}catch(er){toast("No se pudo descargar el respaldo",1);}return;}
   if(b.id==="supCsv"){const d=S.sup,fil=[["correo","nombre","perfil","familia","contrasena","ultimo_ingreso","bloqueada"],...d.usuarios.map(u=>[u.correo,u.nombre||"",u.rol,d.familias.find(f=>f.id===u.familia_id)?.nombre||"",u.con_clave?"si":"no",u.ultimo_ingreso||"",u.bloqueado?"si":"no"])];
     await save_(`NeuroGuIA-cuentas-${hoy()}.csv`,"\ufeff"+fil.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(";")).join("\r\n"));return;}
 });
